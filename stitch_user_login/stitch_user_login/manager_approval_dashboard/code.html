@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manager Approval Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24
+    }
+    .material-symbols-outlined.fill {
+      font-variation-settings: 'FILL' 1;
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full">
+<!-- SideNavBar -->
+<aside class="flex flex-col w-64 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800">
+<div class="flex flex-col p-4 flex-grow">
+<div class="flex gap-3 items-center mb-8">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar for David Chen" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAoa6EP10OeiN4LxcgfmjBTqboJ2iHORHyobd-FP3x-b71RCywEBurO7MvLaW8VywiEOq7oEgJeDFwO2RuOHr2HgZIOD-ggkJcadqRLQGCrCL8wpgUmoTWyGr4uPsdmjuqUyu0FSpKFMi-oxMg0o0xUAjTamGj5hz6QP09ymJufR2B1-yHEDP6AzL_Qo5MmsmraiUy6dmVuhprxwMPxki9_wdmbOez0gYhG4kKJIlJAmjsPzL3JPSUigqklUsPxM4tysak5PaPZgeA");'></div>
+<div class="flex flex-col">
+<h1 class="text-gray-900 dark:text-white text-sm font-medium leading-normal">David Chen</h1>
+<p class="text-gray-500 dark:text-gray-400 text-xs font-normal leading-normal">Engineering Manager</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 flex-grow">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary" href="#">
+<span class="material-symbols-outlined fill text-xl">task_alt</span>
+<p class="text-sm font-medium">Approvals</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined text-xl">group</span>
+<p class="text-sm font-medium">My Team</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined text-xl">bar_chart</span>
+<p class="text-sm font-medium">Reports</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<p class="text-sm font-medium">Settings</p>
+</a>
+</nav>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined text-xl">help</span>
+<p class="text-sm font-medium">Help Center</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined text-xl">logout</span>
+<p class="text-sm font-medium">Logout</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-8">
+<div class="max-w-7xl mx-auto">
+<!-- PageHeading -->
+<div class="mb-8">
+<div class="flex flex-wrap justify-between gap-4 items-center">
+<div class="flex flex-col">
+<h1 class="text-gray-900 dark:text-white text-3xl font-bold tracking-tight">Manager Approval Dashboard</h1>
+<p class="text-gray-500 dark:text-gray-400 text-base font-normal mt-1">Review and act upon your team's pending requests.</p>
+</div>
+</div>
+</div>
+<!-- Stats -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800">
+<p class="text-gray-700 dark:text-gray-300 text-sm font-medium">Pending Requests</p>
+<p class="text-gray-900 dark:text-white text-3xl font-bold">12</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800">
+<p class="text-gray-700 dark:text-gray-300 text-sm font-medium">Approved Today</p>
+<p class="text-gray-900 dark:text-white text-3xl font-bold">5</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800">
+<p class="text-gray-700 dark:text-gray-300 text-sm font-medium">Rejected Today</p>
+<p class="text-gray-900 dark:text-white text-3xl font-bold">1</p>
+</div>
+</div>
+<!-- Toolbar & Table Container -->
+<div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+<!-- ToolBar -->
+<div class="flex justify-between items-center gap-4 p-4 border-b border-gray-200 dark:border-gray-800">
+<div class="flex gap-2 items-center">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+<input class="w-full h-10 pl-10 pr-4 rounded-lg border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-primary focus:border-primary text-sm" placeholder="Search by name, type..." type="text"/>
+</div>
+<button class="h-10 w-10 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
+<span class="material-symbols-outlined text-xl">filter_list</span>
+</button>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 bg-[#28A745] text-white gap-2 text-sm font-semibold px-4 disabled:opacity-50 disabled:cursor-not-allowed">
+<span class="material-symbols-outlined text-lg">check_circle</span>
+<span>Approve Selected</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 bg-[#DC3545] text-white gap-2 text-sm font-semibold px-4 disabled:opacity-50 disabled:cursor-not-allowed">
+<span class="material-symbols-outlined text-lg">cancel</span>
+<span>Reject Selected</span>
+</button>
+<a class="flex items-center justify-center rounded-lg h-10 text-gray-500 dark:text-gray-400 gap-2 text-sm font-medium px-4 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined text-lg">history</span>
+<span>View History</span>
+</a>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+<thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-800 dark:text-gray-400">
+<tr>
+<th class="p-4" scope="col">
+<div class="flex items-center">
+<input class="w-4 h-4 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary dark:focus:ring-primary dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" id="checkbox-all" type="checkbox"/>
+<label class="sr-only" for="checkbox-all">checkbox</label>
+</div>
+</th>
+<th class="px-6 py-3" scope="col">Employee</th>
+<th class="px-6 py-3" scope="col">Request Type</th>
+<th class="px-6 py-3" scope="col">From Date</th>
+<th class="px-6 py-3" scope="col">To Date</th>
+<th class="px-6 py-3" scope="col">Total Days</th>
+<th class="px-6 py-3" scope="col">Reason</th>
+<th class="px-6 py-3" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="bg-white dark:bg-gray-900 border-b dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/50">
+<td class="w-4 p-4">
+<div class="flex items-center">
+<input class="w-4 h-4 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary dark:focus:ring-primary dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" id="checkbox-table-1" type="checkbox"/>
+<label class="sr-only" for="checkbox-table-1">checkbox</label>
+</div>
+</td>
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8" data-alt="Avatar of Sarah Johnson" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD5W2rDFDls30M5CTmoyzpOyymZqE2DWRA6mpjVbDJN-KE0NAwqS7rA0PzpgqUtH0Lj41L-SyK9VeFL73b4wbZsz9o-ij2X9vbSSOMZPqe3yEezkVXeIpm7k9x-wBrmo8bpNZn6mYeu3qTss2i-gHoIwUp-iqWRi8Xwl4mCsEx9pjBk4v7sn3dJeWelC7w1hYQs0f8ynL88kjiCnm5GspoVhJtCFWP047kZQgRA96reJSjqq-Z-jPy9ZMU7nRPnTPhP4amWhn4dWsU");'></div>
+<span>Sarah Johnson</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 text-xs font-medium text-blue-800 bg-blue-100 rounded-full dark:bg-blue-900 dark:text-blue-300">Annual Leave</span>
+</td>
+<td class="px-6 py-4">Oct 26, 2024</td>
+<td class="px-6 py-4">Oct 28, 2024</td>
+<td class="px-6 py-4">3</td>
+<td class="px-6 py-4 max-w-xs truncate">Family vacation</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<button class="px-3 py-1.5 text-xs font-semibold text-white bg-[#28A745] rounded-md hover:bg-green-700">Approve</button>
+<button class="px-3 py-1.5 text-xs font-semibold text-white bg-[#DC3545] rounded-md hover:bg-red-700">Reject</button>
+</div>
+</td>
+</tr>
+<tr class="bg-white dark:bg-gray-900 border-b dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/50">
+<td class="w-4 p-4">
+<div class="flex items-center">
+<input class="w-4 h-4 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary dark:focus:ring-primary dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" id="checkbox-table-2" type="checkbox"/>
+<label class="sr-only" for="checkbox-table-2">checkbox</label>
+</div>
+</td>
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8" data-alt="Avatar of Michael Lee" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBOm3ICHap2cvasXgLtpkMXX_wp1pUs7EX3QbgmqelE1YU-FhcS5T4nP-LNXp9XhTuPk74gGWmHK2KPnoa-wAesmUEHdeXKn5DdnRdOtndG0TGK77grOnwRvurN3jQySvhmwlldzoyqW1MrMSmF4cyS0f7jfsT7TZ_Pjkjo5CaMwNZG0cc7UFMo27qRKDCUbt6TRS-MXSmG1e6H-mJTnvko0kNpkpwJxws3p0StU8YrFmGVAOo67ECsOGyNmBPw8CbzBBRdKrk2i5k");'></div>
+<span>Michael Lee</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 text-xs font-medium text-purple-800 bg-purple-100 rounded-full dark:bg-purple-900 dark:text-purple-300">WFH</span>
+</td>
+<td class="px-6 py-4">Oct 25, 2024</td>
+<td class="px-6 py-4">Oct 25, 2024</td>
+<td class="px-6 py-4">1</td>
+<td class="px-6 py-4 max-w-xs truncate">Appointment</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<button class="px-3 py-1.5 text-xs font-semibold text-white bg-[#28A745] rounded-md hover:bg-green-700">Approve</button>
+<button class="px-3 py-1.5 text-xs font-semibold text-white bg-[#DC3545] rounded-md hover:bg-red-700">Reject</button>
+</div>
+</td>
+</tr>
+<tr class="bg-white dark:bg-gray-900 border-b dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/50">
+<td class="w-4 p-4">
+<div class="flex items-center">
+<input class="w-4 h-4 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary dark:focus:ring-primary dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" id="checkbox-table-3" type="checkbox"/>
+<label class="sr-only" for="checkbox-table-3">checkbox</label>
+</div>
+</td>
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8" data-alt="Avatar of Emily Clark" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDeaeMEYRtgRWsDnwLXbqHBFDMDSbS6iJQQefA6YGGsKBDK69-Wj5jaqWO8Gm4jgIPQGxXMIv_GjmRDzkyFwuzCIN1eipSxS2bs6v0XH3g5iFuqlnnAHNd4xb10prT0mKAQwCecS5n5SQwXwMYnzNJJIa03yzu5fr7hUXXieu4MXHzESosxalPzcorJ9xr6fJJXHsbbJjOG1PjIG9Yp5C9lDq9PN9Q7WJCubkJ45QuRVjPuFvJROaehun4EYvcvVcES8BvkYlgk188");'></div>
+<span>Emily Clark</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 text-xs font-medium text-yellow-800 bg-yellow-100 rounded-full dark:bg-yellow-900 dark:text-yellow-300">Comp-Off</span>
+</td>
+<td class="px-6 py-4">Nov 01, 2024</td>
+<td class="px-6 py-4">Nov 01, 2024</td>
+<td class="px-6 py-4">1</td>
+<td class="px-6 py-4 max-w-xs truncate">Worked on weekend project</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<button class="px-3 py-1.5 text-xs font-semibold text-white bg-[#28A745] rounded-md hover:bg-green-700">Approve</button>
+<button class="px-3 py-1.5 text-xs font-semibold text-white bg-[#DC3545] rounded-md hover:bg-red-700">Reject</button>
+</div>
+</td>
+</tr>
+<tr class="bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800/50">
+<td class="w-4 p-4">
+<div class="flex items-center">
+<input class="w-4 h-4 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary dark:focus:ring-primary dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" id="checkbox-table-4" type="checkbox"/>
+<label class="sr-only" for="checkbox-table-4">checkbox</label>
+</div>
+</td>
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8" data-alt="Avatar of Robert Brown" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDScdV_OCRCen_qz_XbET-ne0of1vTQnA82W-s08HQE_6kg_7tBIuX5sAeUx-xRYEQ7o2FsPKvcl4zZjuxVWJNMjC1ewvyfBoK6cvQhvQ95mhNLfRmtaC1mFzES2JORlumhr_3cQ1bbk9IYTYVsZFiCPp-ChJgqnC75LZLkm8E7XoY3j0GzxUsOhwrlb4Qc4UhKT_LnOK48FZJM7DUbAQW2-rA026pJIwPlihymOQC1KSqUGwIJUeHAqCSDLNqMM6xyKW-Zn70onqo");'></div>
+<span>Robert Brown</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 text-xs font-medium text-red-800 bg-red-100 rounded-full dark:bg-red-900 dark:text-red-300">Sick Leave</span>
+</td>
+<td class="px-6 py-4">Oct 24, 2024</td>
+<td class="px-6 py-4">Oct 24, 2024</td>
+<td class="px-6 py-4">1</td>
+<td class="px-6 py-4 max-w-xs truncate">Feeling unwell, fever.</td>
+<td class="px-6 py-4">
+<div class="flex gap-2">
+<button class="px-3 py-1.5 text-xs font-semibold text-white bg-[#28A745] rounded-md hover:bg-green-700">Approve</button>
+<button class="px-3 py-1.5 text-xs font-semibold text-white bg-[#DC3545] rounded-md hover:bg-red-700">Reject</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden" id="rejection-modal">
+<div class="bg-white dark:bg-gray-900 rounded-lg shadow-xl w-full max-w-md m-4">
+<div class="p-6 border-b border-gray-200 dark:border-gray-800">
+<h3 class="text-lg font-semibold text-gray-900 dark:text-white">Reason for Rejection</h3>
+</div>
+<div class="p-6">
+<p class="text-sm text-gray-600 dark:text-gray-400 mb-4">Please provide a reason for rejecting this request. This will be shared with the employee.</p>
+<textarea class="w-full p-2.5 text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary focus:border-primary dark:bg-gray-800 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white" id="rejection-reason" placeholder="Write reason here..." rows="4"></textarea>
+</div>
+<div class="flex justify-end items-center gap-4 p-6 bg-gray-50 dark:bg-gray-800/50 rounded-b-lg">
+<button class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 focus:outline-none dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-600" type="button">Cancel</button>
+<button class="px-4 py-2 text-sm font-medium text-white bg-[#DC3545] rounded-lg hover:bg-red-700 focus:outline-none focus:ring-4 focus:ring-red-300 dark:focus:ring-red-900" type="button">Submit Rejection</button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

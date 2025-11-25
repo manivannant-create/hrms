@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HRMS - User Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+        'FILL'0,
+        'wght'400,
+        'GRAD'0,
+        'opsz'24
+    }
+  </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="flex min-h-screen">
+<aside class="w-64 flex-shrink-0 bg-white dark:bg-background-dark dark:border-r dark:border-gray-700 p-4 border-r border-gray-200">
+<div class="flex flex-col h-full">
+<div class="flex items-center gap-3 mb-8">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Admin avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCdADDj5yfMI19Qv9VoDVWKTFm6oydIoTkzfpe47sRwon4C86vMUOhwNUFBVvyHhy0_rSa7PqNEvyLNFz92mMThUmN_yZ_L5a682Y45WBkEs9Z_eFaSHdGbBF_fnmzJ1ZR5aTIBQHxvKXnhRP7kib8T4JtaMDzBxmtu0RfEo5twNU4DbrKrRruwt4P-Mia1oPTe4Sbu-LxVGApNzd9mrOyZQXStssmUoPdhUTTVB4uaFM3eaq__N6ikGnyxyYDCkecVgX9KCfaalqs");'></div>
+<div class="flex flex-col">
+<h1 class="text-gray-900 dark:text-white text-base font-medium leading-normal">Admin Name</h1>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">admin@company.com</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined text-gray-800 dark:text-gray-200">dashboard</span>
+<p class="text-gray-800 dark:text-gray-200 text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined text-gray-800 dark:text-gray-200">badge</span>
+<p class="text-gray-800 dark:text-gray-200 text-sm font-medium leading-normal">Employees</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 dark:bg-primary/20" href="#">
+<span class="material-symbols-outlined text-primary dark:text-primary">group</span>
+<p class="text-primary dark:text-primary text-sm font-medium leading-normal">User Management</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined text-gray-800 dark:text-gray-200">assessment</span>
+<p class="text-gray-800 dark:text-gray-200 text-sm font-medium leading-normal">Reports</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined text-gray-800 dark:text-gray-200">settings</span>
+<p class="text-gray-800 dark:text-gray-200 text-sm font-medium leading-normal">Settings</p>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined text-gray-800 dark:text-gray-200">help</span>
+<p class="text-gray-800 dark:text-gray-200 text-sm font-medium leading-normal">Help Center</p>
+</a>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] mt-2">
+<span class="truncate">Log Out</span>
+</button>
+</div>
+</div>
+</aside>
+<main class="flex-1 p-8">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+<h1 class="text-gray-900 dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">User Management</h1>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="material-symbols-outlined text-lg">add</span>
+<span class="truncate">Add New User</span>
+</button>
+</div>
+<div class="mb-6">
+<div class="flex flex-wrap items-center gap-4">
+<div class="relative grow">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400 text-2xl">search</span>
+<input class="w-full h-14 pl-12 pr-4 text-base rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-200 focus:ring-primary focus:border-primary" placeholder="Search users by name, email..." type="text"/>
+</div>
+<div class="relative">
+<select class="w-full sm:w-52 h-14 pl-4 pr-10 text-base rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-200 focus:ring-primary focus:border-primary appearance-none">
+<option selected="">All Roles</option>
+<option>Employee</option>
+<option>Manager</option>
+<option>Admin</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400 text-2xl pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto @container">
+<div class="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+<table class="min-w-full text-left">
+<thead class="bg-gray-50 dark:bg-gray-700">
+<tr>
+<th class="p-4 text-center w-12">
+<input class="h-5 w-5 rounded border-gray-300 dark:border-gray-500 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-primary focus:ring-offset-0" type="checkbox"/>
+</th>
+<th class="px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-300 whitespace-nowrap">User Name</th>
+<th class="px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-300 whitespace-nowrap">Role</th>
+<th class="px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-300 whitespace-nowrap">Assigned Manager</th>
+<th class="px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-300 whitespace-nowrap">Last Login</th>
+<th class="px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-300 whitespace-nowrap">Status</th>
+<th class="px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-300">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-900/50">
+<td class="p-4 text-center">
+<input class="h-5 w-5 rounded border-gray-300 dark:border-gray-500 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-primary focus:ring-offset-0" type="checkbox"/>
+</td>
+<td class="px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10" data-alt="Olivia Rhye avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuArAXQf8Kb6bcpRFL15A6QDXJ1kERVnt17FUV_qMJ7gWo8MdpMvguZMMGXtw7HUth3OIfqmaVWWH3BUjXMPLbAYw6r3SQXBoKLV_gybA4wpYbeKMcZyh9JDWk4zEqt6wXzDEYPFuK_fIto1Lctxx76oINb7d0sQiM0nnuKlpoMLztScUE9iTtkFQPLbzMqQEvc_NT9XXGmGOD9rUnddoVKBREQD4G114Qb-ePgQ-MP3Wx__H29xtT2no1FSq40rviTNQOPFcfG4umw");'></div>
+<div>
+<p class="font-medium text-gray-900 dark:text-white">Olivia Rhye</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm">olivia@company.com</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">ADMIN</span>
+</td>
+<td class="px-4 py-2 text-gray-600 dark:text-gray-300">Phoenix Baker</td>
+<td class="px-4 py-2 text-gray-600 dark:text-gray-300">Jan 5, 2024</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">Active</span>
+</td>
+<td class="px-4 py-2 text-gray-500 dark:text-gray-400">
+<button class="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-900/50">
+<td class="p-4 text-center">
+<input class="h-5 w-5 rounded border-gray-300 dark:border-gray-500 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-primary focus:ring-offset-0" type="checkbox"/>
+</td>
+<td class="px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10" data-alt="Phoenix Baker avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBkGSXjuQn2ysItma1wkkYRxMANN2zZsM1W4h5E0Gug2z2DFNpO_WDuGSUDclb2jV9p4Q5zW1A_MrYc4Uqha1K8v4jFfcV5mS9XxMZRV7k9MBb5A9kwSl8HgPEg-ACSpab8vj4vOn20PvpMDHll757qth5HrZCqUEPqesmaLmJ_jMYazKxY6QCzJBkAqtu3ZXNwgFi8QnkczTZGvYCZYs8R4ZWPpT8AbSDnR4ofKa2pqokw1iwn1iUGHvEPciSaW5gPVhtjClepPuo");'></div>
+<div>
+<p class="font-medium text-gray-900 dark:text-white">Phoenix Baker</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm">phoenix@company.com</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200">MANAGER</span>
+</td>
+<td class="px-4 py-2 text-gray-600 dark:text-gray-300">Lana Steiner</td>
+<td class="px-4 py-2 text-gray-600 dark:text-gray-300">Jan 4, 2024</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">Active</span>
+</td>
+<td class="px-4 py-2 text-gray-500 dark:text-gray-400">
+<button class="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-900/50">
+<td class="p-4 text-center">
+<input class="h-5 w-5 rounded border-gray-300 dark:border-gray-500 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-primary focus:ring-offset-0" type="checkbox"/>
+</td>
+<td class="px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10" data-alt="Lana Steiner avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB-x2YnEByOyDYd4eXxFQsWjwLqd8kpa6vOIvkKg441_tQxoqvppdOm-xT0UfFKcJMIfCSGQQB4y-zh17dPxizcXFtzm7p4jqcIsX_GtxG1kVIcbAnRYTWdpbtfLyhf7UYI-ZOoXosNqTu4yhaxdGAPfeUgNY024BLJqYyUqtQtg66mZ6QGQjqslT9IXMbyKkvH-VMF6WtYooGO8dnpSqO1ZtVekjDclk8MaqQ9_Eq_qvopWKa4wSilJtegYvoZ7k3xY840-4-9UaM");'></div>
+<div>
+<p class="font-medium text-gray-900 dark:text-white">Lana Steiner</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm">lana@company.com</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200">MANAGER</span>
+</td>
+<td class="px-4 py-2 text-gray-600 dark:text-gray-300">Demi Wilkinson</td>
+<td class="px-4 py-2 text-gray-600 dark:text-gray-300">Jan 2, 2024</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">Active</span>
+</td>
+<td class="px-4 py-2 text-gray-500 dark:text-gray-400">
+<button class="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-900/50">
+<td class="p-4 text-center">
+<input class="h-5 w-5 rounded border-gray-300 dark:border-gray-500 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-primary focus:ring-offset-0" type="checkbox"/>
+</td>
+<td class="px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10" data-alt="Drew Cano avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBLkUrKDljEJWOthD-G4zkZPLcseIFys0HkbHwR25Vno5OepJ8tDchzLLUbanbUXW-MjdgeW8sGrMJKfYA_XHF_-CyrjwVAl_lv2d2EdncoHcGQ8H0sWFaJ_3cSMOGIumBCluNm9yEvWj82dRKbO0cHLTJE4kgtgsXNVSpgaZPZgcgnGkXhO3K-GOjTJr3JEhKz15IIzpNKmyXTUJ-07iSDXxhQ7PjfYM1g7J4oFhTzKVt3DPyqDHCpZ9PJ6MTDPpsFl--PtDwMhxs");'></div>
+<div>
+<p class="font-medium text-gray-900 dark:text-white">Drew Cano</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm">drew@company.com</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-600 dark:text-gray-100">EMPLOYEE</span>
+</td>
+<td class="px-4 py-2 text-gray-600 dark:text-gray-300">Phoenix Baker</td>
+<td class="px-4 py-2 text-gray-600 dark:text-gray-300">Dec 28, 2023</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-600 dark:text-gray-100">Inactive</span>
+</td>
+<td class="px-4 py-2 text-gray-500 dark:text-gray-400">
+<button class="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-900/50">
+<td class="p-4 text-center">
+<input class="h-5 w-5 rounded border-gray-300 dark:border-gray-500 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-primary focus:ring-offset-0" type="checkbox"/>
+</td>
+<td class="px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10" data-alt="Candice Wu avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAk807fwg0fHDZMQ1oKxiq5K5lDH7cmKBbSkTU-_fhxJ92QN8Xwgan9D59DvXjBYqFBb6rfY_AoB6fpCO2mafTK-3R4xcfDIoGX_Z9YYT_NiGds5m8oes0y1051ympA-nEb1O-ywrwItE8qODRU9GoqeltgqQr6UHoo4KPqtbDj-89Zv_QWGmoX80WnE4XeEKk-k1J-ZaHyRyzf2K5cxpqnvFBh1_1tzvL1ZKgROoCX1N_qdPKEroqb74ttYIHU_0Oq0ZSjfAeMCY4");'></div>
+<div>
+<p class="font-medium text-gray-900 dark:text-white">Candice Wu</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm">candice@company.com</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-600 dark:text-gray-100">EMPLOYEE</span>
+</td>
+<td class="px-4 py-2 text-gray-600 dark:text-gray-300">Lana Steiner</td>
+<td class="px-4 py-2 text-gray-600 dark:text-gray-300">Dec 21, 2023</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">Active</span>
+</td>
+<td class="px-4 py-2 text-gray-500 dark:text-gray-400">
+<button class="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex items-center justify-between mt-4 px-2">
+<span class="text-sm text-gray-600 dark:text-gray-400">Showing 1-5 of 342 users</span>
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center h-8 w-8 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined text-xl">chevron_left</span>
+</button>
+<button class="flex items-center justify-center h-8 w-8 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100">1</button>
+<button class="flex items-center justify-center h-8 w-8 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300">2</button>
+<button class="flex items-center justify-center h-8 w-8 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300">3</button>
+<span class="text-gray-500 dark:text-gray-400">...</span>
+<button class="flex items-center justify-center h-8 w-8 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300">12</button>
+<button class="flex items-center justify-center h-8 w-8 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

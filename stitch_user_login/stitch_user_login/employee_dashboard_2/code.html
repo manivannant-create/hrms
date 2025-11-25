@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Employee Leave Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+              "success": "#10B981",
+              "warning": "#F59E0B",
+              "danger": "#EF4444",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-[#1F2937] dark:text-gray-300">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="flex flex-1">
+<aside class="sticky top-0 h-screen w-64 flex-shrink-0 bg-white dark:bg-[#182430] border-r border-gray-200 dark:border-gray-700">
+<div class="flex h-full min-h-0 flex-col justify-between p-4">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3 px-3 py-2">
+<span class="material-symbols-outlined text-primary text-3xl"> work_history </span>
+<h2 class="text-xl font-bold text-[#1F2937] dark:text-white">HRMS</h2>
+</div>
+<div class="flex flex-col gap-2 mt-6">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-[#6B7280] dark:text-gray-400">dashboard</span>
+<p class="text-[#6B7280] dark:text-gray-400 text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-[#6B7280] dark:text-gray-400">person</span>
+<p class="text-[#6B7280] dark:text-gray-400 text-sm font-medium leading-normal">My Profile</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20" href="#">
+<span class="material-symbols-outlined text-primary font-bold">calendar_month</span>
+<p class="text-primary text-sm font-bold leading-normal">My Leaves</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-[#6B7280] dark:text-gray-400">receipt_long</span>
+<p class="text-[#6B7280] dark:text-gray-400 text-sm font-medium leading-normal">Payslips</p>
+</a>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3 px-3 py-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar of Samantha Lee" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAQpkrH7wRudcLGeWMboZgWQqhlgk42I5QqFJZrjQmfwbSPPrVvJgyBU3BA6y3OsT88rPAqaaBQybZ8go_Ibsl1LDCMKfaoFKBYRT9uGXU7pUCFIYF5BG_NT_qTKeY6XyPGLg7RtPj1I7qE0SFMe4OVy5XMsiAol6x441nIEA3o6vY-ZC7hF107NpT9W06D5Zcy3CX32HqWPOQWt81HYlp0LFxe_2ok0M--AcCZVUyqLU0stJDH5Cct1ER6qWebq2AICpQr9VY7yAA");'></div>
+<div class="flex flex-col">
+<h1 class="text-[#1F2937] dark:text-white text-base font-medium leading-normal">Samantha Lee</h1>
+<p class="text-[#6B7280] dark:text-gray-400 text-sm font-normal leading-normal">s.lee@company.com</p>
+</div>
+</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-[#6B7280] dark:text-gray-400">logout</span>
+<p class="text-[#6B7280] dark:text-gray-400 text-sm font-medium leading-normal">Logout</p>
+</a>
+</div>
+</div>
+</aside>
+<main class="flex-1 p-8">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+<p class="text-[#1F2937] dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">My Applied Leaves</p>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-4 p-4 bg-white dark:bg-[#182430] rounded-xl shadow-sm mb-6">
+<div class="flex-grow flex items-center gap-4">
+<div class="flex-1 min-w-[250px]">
+<label class="flex flex-col h-11 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#6B7280] flex bg-background-light dark:bg-background-dark items-center justify-center pl-4 rounded-l-lg border-y border-l border-gray-200 dark:border-gray-700">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-[#1F2937] dark:text-gray-300 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-200 dark:border-gray-700 bg-background-light dark:bg-background-dark focus:border-primary/50 h-full placeholder:text-[#6B7280] pl-2 text-base font-normal leading-normal" placeholder="Search by leave type..." value=""/>
+</div>
+</label>
+</div>
+<div class="min-w-[200px] max-w-[200px]">
+<label class="flex flex-col h-11 w-full">
+<div class="relative w-full h-full">
+<select class="form-select w-full h-full appearance-none rounded-lg border border-gray-200 dark:border-gray-700 bg-background-light dark:bg-background-dark text-[#1F2937] dark:text-gray-300 focus:ring-2 focus:ring-primary/50 focus:border-primary/50 pl-4 pr-10">
+<option>Sort by Date</option>
+<option>Sort by Status</option>
+<option>Sort by Type</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-[#6B7280]">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</label>
+</div>
+</div>
+<button class="flex items-center justify-center gap-2 min-w-[84px] max-w-[480px] cursor-pointer overflow-hidden rounded-lg h-11 px-6 bg-primary text-white text-sm font-bold leading-normal hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined">add</span>
+<span class="truncate">Apply Leave</span>
+</button>
+</div>
+<div class="bg-white dark:bg-[#182430] rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full">
+<thead class="border-b border-gray-200 dark:border-gray-700">
+<tr>
+<th class="px-6 py-4 text-left text-xs font-medium text-[#6B7280] dark:text-gray-400 uppercase tracking-wider">Leave Type</th>
+<th class="px-6 py-4 text-left text-xs font-medium text-[#6B7280] dark:text-gray-400 uppercase tracking-wider">From Date</th>
+<th class="px-6 py-4 text-left text-xs font-medium text-[#6B7280] dark:text-gray-400 uppercase tracking-wider">To Date</th>
+<th class="px-6 py-4 text-left text-xs font-medium text-[#6B7280] dark:text-gray-400 uppercase tracking-wider">Days</th>
+<th class="px-6 py-4 text-left text-xs font-medium text-[#6B7280] dark:text-gray-400 uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-left text-xs font-medium text-[#6B7280] dark:text-gray-400 uppercase tracking-wider">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-[#1F2937] dark:text-white">Annual Leave</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#6B7280] dark:text-gray-400">10 Aug 2024</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#6B7280] dark:text-gray-400">15 Aug 2024</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#6B7280] dark:text-gray-400">5</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold leading-5 bg-success/20 text-success">Approved</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm font-medium h-14"></td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-[#1F2937] dark:text-white">Sick Leave</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#6B7280] dark:text-gray-400">03 Aug 2024</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#6B7280] dark:text-gray-400">03 Aug 2024</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#6B7280] dark:text-gray-400">1</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold leading-5 bg-success/20 text-success">Approved</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm font-medium h-14"></td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-[#1F2937] dark:text-white">Annual Leave</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#6B7280] dark:text-gray-400">15 Sep 2024</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#6B7280] dark:text-gray-400">20 Sep 2024</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#6B7280] dark:text-gray-400">5</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold leading-5 bg-warning/20 text-warning">Pending</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm font-medium h-14">
+<button aria-label="Delete leave request" class="text-danger hover:text-danger/80">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-[#1F2937] dark:text-white">Casual Leave</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#6B7280] dark:text-gray-400">25 Jul 2024</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#6B7280] dark:text-gray-400">26 Jul 2024</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#6B7280] dark:text-gray-400">2</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold leading-5 bg-danger/20 text-danger">Rejected</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm font-medium h-14"></td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-[#1F2937] dark:text-white">Unpaid Leave</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#6B7280] dark:text-gray-400">01 Jul 2024</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#6B7280] dark:text-gray-400">01 Jul 2024</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm text-[#6B7280] dark:text-gray-400">1</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold leading-5 bg-success/20 text-success">Approved</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-sm font-medium h-14"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex items-center justify-between p-4 border-t border-gray-200 dark:border-gray-700">
+<p class="text-sm text-[#6B7280] dark:text-gray-400">Showing 1 to 5 of 97 results</p>
+<div class="flex items-center">
+<a class="flex size-9 items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</a>
+<a class="text-sm font-bold leading-normal flex size-9 items-center justify-center text-white rounded-lg bg-primary" href="#">1</a>
+<a class="text-sm font-medium leading-normal flex size-9 items-center justify-center text-[#6B7280] dark:text-gray-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700" href="#">2</a>
+<a class="text-sm font-medium leading-normal flex size-9 items-center justify-center text-[#6B7280] dark:text-gray-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700" href="#">3</a>
+<span class="text-sm font-medium leading-normal flex size-9 items-center justify-center text-[#6B7280] dark:text-gray-400 rounded-lg">...</span>
+<a class="text-sm font-medium leading-normal flex size-9 items-center justify-center text-[#6B7280] dark:text-gray-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700" href="#">8</a>
+<a class="text-sm font-medium leading-normal flex size-9 items-center justify-center text-[#6B7280] dark:text-gray-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700" href="#">9</a>
+<a class="text-sm font-medium leading-normal flex size-9 items-center justify-center text-[#6B7280] dark:text-gray-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700" href="#">10</a>
+<a class="flex size-9 items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+
+</body></html>

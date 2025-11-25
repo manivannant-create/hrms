@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HRMS - Monthly Attendance Report</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full flex-row">
+<!-- SideNavBar -->
+<div class="flex h-screen flex-col justify-between border-r border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-background-dark sticky top-0">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Admin user avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDzxzflLxfNGAWTMVocKma3Ja_1m0L6C2nuCMVtkikwlWenQuzBG2_V8fOfFyyiNI3qIRQJbrDGAnIwFnLuMnBiI3aQefykqxXJ4C9n6t64mJw3fLrUqf91s4QX0DvH_30uInMz280aA631luNDvKbmorhUURAU-6UBFxNGBEPWR6NUE9POmKGyGUZMRnzHEGDEbhGUZd9vt9G_MCUdjbo2Rkjq4xZ8gz99HlNMbRRXML7OsshJzrhcQEnNQXWC5TLEVqTD820m6IM");'></div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-slate-200 text-base font-medium leading-normal">Alex Morgan</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">HR Administrator</p>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-300">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-300">group</span>
+<p class="text-sm font-medium leading-normal">Employees</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg bg-primary/10 px-3 py-2 text-primary dark:bg-primary/20 dark:text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<p class="text-sm font-medium leading-normal">Attendance</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-300">flight_takeoff</span>
+<p class="text-sm font-medium leading-normal">Leave</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-300">wallet</span>
+<p class="text-sm font-medium leading-normal">Payroll</p>
+</a>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Add Employee</span>
+</button>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-300">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" href="#">
+<span class="material-symbols-outlined text-slate-700 dark:text-slate-300">logout</span>
+<p class="text-sm font-medium leading-normal">Log Out</p>
+</a>
+</div>
+</div>
+</div>
+<!-- Main Content -->
+<main class="flex-1 p-8 overflow-y-auto">
+<div class="mx-auto max-w-7xl">
+<!-- PageHeading -->
+<div class="flex flex-wrap justify-between gap-3 items-center">
+<p class="text-slate-900 dark:text-slate-100 text-4xl font-black leading-tight tracking-[-0.033em]">Monthly Attendance Report</p>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-600 dark:text-slate-400 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined">download</span>
+</button>
+<button class="p-2 text-slate-600 dark:text-slate-400 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined">print</span>
+</button>
+</div>
+</div>
+<!-- ToolBar -->
+<div class="flex flex-wrap items-center justify-between gap-4 px-4 py-5 mt-6 bg-white border border-slate-200 dark:border-slate-800 rounded-xl dark:bg-slate-900">
+<div class="flex flex-wrap items-center gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400" for="month-select">Month</label>
+<select class="rounded-lg border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 dark:text-slate-200 focus:border-primary focus:ring-primary" id="month-select">
+<option>January</option>
+<option selected="">February</option>
+<option>March</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400" for="year-select">Year</label>
+<select class="rounded-lg border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 dark:text-slate-200 focus:border-primary focus:ring-primary" id="year-select">
+<option>2023</option>
+<option selected="">2024</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400" for="team-select">Team</label>
+<select class="rounded-lg border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 dark:text-slate-200 focus:border-primary focus:ring-primary" id="team-select">
+<option>All Teams</option>
+<option>Engineering</option>
+<option>Marketing</option>
+<option>Sales</option>
+</select>
+</div>
+</div>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-primary text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="truncate">Generate Report</span>
+</button>
+</div>
+<!-- Stats -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+<div class="flex flex-1 flex-col gap-2 rounded-xl p-6 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+<p class="text-slate-600 dark:text-slate-300 text-base font-medium leading-normal">Total Employees</p>
+<p class="text-slate-900 dark:text-slate-100 tracking-light text-2xl font-bold leading-tight">152</p>
+<p class="text-green-600 dark:text-green-500 text-sm font-medium leading-normal">+1.2%</p>
+</div>
+<div class="flex flex-1 flex-col gap-2 rounded-xl p-6 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+<p class="text-slate-600 dark:text-slate-300 text-base font-medium leading-normal">Presence Rate</p>
+<p class="text-slate-900 dark:text-slate-100 tracking-light text-2xl font-bold leading-tight">94.5%</p>
+<p class="text-red-600 dark:text-red-500 text-sm font-medium leading-normal">-0.5%</p>
+</div>
+<div class="flex flex-1 flex-col gap-2 rounded-xl p-6 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+<p class="text-slate-600 dark:text-slate-300 text-base font-medium leading-normal">Total Leave Days</p>
+<p class="text-slate-900 dark:text-slate-100 tracking-light text-2xl font-bold leading-tight">87</p>
+<p class="text-green-600 dark:text-green-500 text-sm font-medium leading-normal">+5%</p>
+</div>
+<div class="flex flex-1 flex-col gap-2 rounded-xl p-6 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+<p class="text-slate-600 dark:text-slate-300 text-base font-medium leading-normal">Total Absences</p>
+<p class="text-slate-900 dark:text-slate-100 tracking-light text-2xl font-bold leading-tight">23</p>
+<p class="text-red-600 dark:text-red-500 text-sm font-medium leading-normal">+10%</p>
+</div>
+</div>
+<!-- Data Table -->
+<div class="mt-6 bg-white border border-slate-200 dark:border-slate-800 rounded-xl dark:bg-slate-900 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left text-slate-500 dark:text-slate-400">
+<thead class="text-xs text-slate-700 dark:text-slate-300 uppercase bg-slate-50 dark:bg-slate-800">
+<tr>
+<th class="px-6 py-3 min-w-[200px]" scope="col">Employee</th>
+<th class="px-6 py-3 min-w-[120px]" scope="col">Team</th>
+<th class="px-2 py-3 text-center" scope="col">1</th>
+<th class="px-2 py-3 text-center" scope="col">2</th>
+<th class="px-2 py-3 text-center" scope="col">3</th>
+<th class="px-2 py-3 text-center" scope="col">4</th>
+<th class="px-2 py-3 text-center" scope="col">5</th>
+<th class="px-2 py-3 text-center" scope="col">...</th>
+<th class="px-6 py-3 text-center" scope="col">Present</th>
+<th class="px-6 py-3 text-center" scope="col">Absent</th>
+<th class="px-6 py-3 text-center" scope="col">Leave</th>
+</tr>
+</thead>
+<tbody>
+<!-- Table Row 1 -->
+<tr class="bg-white border-b dark:bg-slate-900 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">
+<th class="px-6 py-4 font-medium text-slate-900 dark:text-white whitespace-nowrap" scope="row">Olivia Rhye</th>
+<td class="px-6 py-4">Engineering</td>
+<td class="px-2 py-4 text-center"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-green-100 text-green-800 text-xs font-bold dark:bg-green-900 dark:text-green-300">P</span></td>
+<td class="px-2 py-4 text-center"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-green-100 text-green-800 text-xs font-bold dark:bg-green-900 dark:text-green-300">P</span></td>
+<td class="px-2 py-4 text-center"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-slate-200 text-slate-600 text-xs font-bold dark:bg-slate-700 dark:text-slate-300">H</span></td>
+<td class="px-2 py-4 text-center"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-slate-200 text-slate-600 text-xs font-bold dark:bg-slate-700 dark:text-slate-300">H</span></td>
+<td class="px-2 py-4 text-center"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-green-100 text-green-800 text-xs font-bold dark:bg-green-900 dark:text-green-300">P</span></td>
+<td class="px-2 py-4 text-center">...</td>
+<td class="px-6 py-4 text-center font-semibold text-slate-800 dark:text-slate-200">20</td>
+<td class="px-6 py-4 text-center font-semibold text-slate-800 dark:text-slate-200">0</td>
+<td class="px-6 py-4 text-center font-semibold text-slate-800 dark:text-slate-200">1</td>
+</tr>
+<!-- Table Row 2 -->
+<tr class="bg-white border-b dark:bg-slate-900 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">
+<th class="px-6 py-4 font-medium text-slate-900 dark:text-white whitespace-nowrap" scope="row">Phoenix Baker</th>
+<td class="px-6 py-4">Marketing</td>
+<td class="px-2 py-4 text-center"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-green-100 text-green-800 text-xs font-bold dark:bg-green-900 dark:text-green-300">P</span></td>
+<td class="px-2 py-4 text-center"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-yellow-100 text-yellow-800 text-xs font-bold dark:bg-yellow-900 dark:text-yellow-300">L</span></td>
+<td class="px-2 py-4 text-center"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-slate-200 text-slate-600 text-xs font-bold dark:bg-slate-700 dark:text-slate-300">H</span></td>
+<td class="px-2 py-4 text-center"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-slate-200 text-slate-600 text-xs font-bold dark:bg-slate-700 dark:text-slate-300">H</span></td>
+<td class="px-2 py-4 text-center"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-green-100 text-green-800 text-xs font-bold dark:bg-green-900 dark:text-green-300">P</span></td>
+<td class="px-2 py-4 text-center">...</td>
+<td class="px-6 py-4 text-center font-semibold text-slate-800 dark:text-slate-200">19</td>
+<td class="px-6 py-4 text-center font-semibold text-slate-800 dark:text-slate-200">0</td>
+<td class="px-6 py-4 text-center font-semibold text-slate-800 dark:text-slate-200">2</td>
+</tr>
+<!-- Table Row 3 -->
+<tr class="bg-white border-b dark:bg-slate-900 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800">
+<th class="px-6 py-4 font-medium text-slate-900 dark:text-white whitespace-nowrap" scope="row">Lana Steiner</th>
+<td class="px-6 py-4">Sales</td>
+<td class="px-2 py-4 text-center"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-green-100 text-green-800 text-xs font-bold dark:bg-green-900 dark:text-green-300">P</span></td>
+<td class="px-2 py-4 text-center"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-green-100 text-green-800 text-xs font-bold dark:bg-green-900 dark:text-green-300">P</span></td>
+<td class="px-2 py-4 text-center"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-slate-200 text-slate-600 text-xs font-bold dark:bg-slate-700 dark:text-slate-300">H</span></td>
+<td class="px-2 py-4 text-center"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-slate-200 text-slate-600 text-xs font-bold dark:bg-slate-700 dark:text-slate-300">H</span></td>
+<td class="px-2 py-4 text-center"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-red-100 text-red-800 text-xs font-bold dark:bg-red-900 dark:text-red-300">A</span></td>
+<td class="px-2 py-4 text-center">...</td>
+<td class="px-6 py-4 text-center font-semibold text-slate-800 dark:text-slate-200">18</td>
+<td class="px-6 py-4 text-center font-semibold text-slate-800 dark:text-slate-200">1</td>
+<td class="px-6 py-4 text-center font-semibold text-slate-800 dark:text-slate-200">2</td>
+</tr>
+<!-- Table Row 4 -->
+<tr class="bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800">
+<th class="px-6 py-4 font-medium text-slate-900 dark:text-white whitespace-nowrap" scope="row">Candice Wu</th>
+<td class="px-6 py-4">Engineering</td>
+<td class="px-2 py-4 text-center"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-green-100 text-green-800 text-xs font-bold dark:bg-green-900 dark:text-green-300">P</span></td>
+<td class="px-2 py-4 text-center"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-green-100 text-green-800 text-xs font-bold dark:bg-green-900 dark:text-green-300">P</span></td>
+<td class="px-2 py-4 text-center"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-slate-200 text-slate-600 text-xs font-bold dark:bg-slate-700 dark:text-slate-300">H</span></td>
+<td class="px-2 py-4 text-center"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-slate-200 text-slate-600 text-xs font-bold dark:bg-slate-700 dark:text-slate-300">H</span></td>
+<td class="px-2 py-4 text-center"><span class="flex items-center justify-center w-6 h-6 rounded-full bg-green-100 text-green-800 text-xs font-bold dark:bg-green-900 dark:text-green-300">P</span></td>
+<td class="px-2 py-4 text-center">...</td>
+<td class="px-6 py-4 text-center font-semibold text-slate-800 dark:text-slate-200">21</td>
+<td class="px-6 py-4 text-center font-semibold text-slate-800 dark:text-slate-200">0</td>
+<td class="px-6 py-4 text-center font-semibold text-slate-800 dark:text-slate-200">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Controls -->
+<nav aria-label="Table navigation" class="flex items-center justify-between p-4">
+<span class="text-sm font-normal text-slate-500 dark:text-slate-400">Showing <span class="font-semibold text-slate-900 dark:text-white">1-4</span> of <span class="font-semibold text-slate-900 dark:text-white">152</span></span>
+<ul class="inline-flex -space-x-px text-sm h-8">
+<li><a class="flex items-center justify-center px-3 h-8 ms-0 leading-tight text-slate-500 bg-white border border-slate-300 rounded-l-lg hover:bg-slate-100 hover:text-slate-700 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-white" href="#">Previous</a></li>
+<li><a class="flex items-center justify-center px-3 h-8 leading-tight text-slate-500 bg-white border border-slate-300 hover:bg-slate-100 hover:text-slate-700 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-white" href="#">1</a></li>
+<li><a aria-current="page" class="flex items-center justify-center px-3 h-8 text-primary border border-primary bg-primary/20 hover:bg-primary/30 dark:border-primary dark:text-primary dark:bg-primary/20" href="#">2</a></li>
+<li><a class="flex items-center justify-center px-3 h-8 leading-tight text-slate-500 bg-white border border-slate-300 hover:bg-slate-100 hover:text-slate-700 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-white" href="#">3</a></li>
+<li><a class="flex items-center justify-center px-3 h-8 leading-tight text-slate-500 bg-white border border-slate-300 rounded-r-lg hover:bg-slate-100 hover:text-slate-700 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-white" href="#">Next</a></li>
+</ul>
+</nav>
+</div>
+</div>
+</main>
+</div>
+</body></html>

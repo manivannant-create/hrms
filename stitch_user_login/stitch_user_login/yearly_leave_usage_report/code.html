@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Yearly Leave Usage Report</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+      .material-symbols-outlined.fill {
+        font-variation-settings: 'FILL' 1;
+      }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full">
+<!-- SideNavBar -->
+<aside class="flex h-screen w-64 flex-col border-r border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-background-dark sticky top-0">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<img class="aspect-square rounded-full size-10 object-cover" data-alt="Admin user avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4q6SfPeVHdP1QR1Tasu3JIMj1h4K-HJYLfBPYH09rteWnHPts1Mz68__fWziZuf-5al1kMG-w0jJhA8Er7nyZFzqTLVEkFnGL0d6eSqhVZxAWVf6T6YLoPVwHtzzSlCDvdkv-l8NLbu1QyJKAN_IvMQNYYCE77efwO-ALPDKXpAwsM-n9bdGf0JFNUenFimdfO4TrjtY2lSb3IDGiRE5Gj0f97D_OS60JPCioVCnJWuEEh7029fBw5bESpKEyclhf6AAWucGYlp8"/>
+<div class="flex flex-col">
+<h1 class="text-gray-900 dark:text-white text-base font-medium leading-normal">Admin User</h1>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">HR Administrator</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined">group</span>
+<p class="text-sm font-medium">Employees</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<p class="text-sm font-medium">Leave</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary dark:bg-primary/20" href="#">
+<span class="material-symbols-outlined fill">bar_chart</span>
+<p class="text-sm font-medium">Reports</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium">Settings</p>
+</a>
+</nav>
+</div>
+<div class="mt-auto flex flex-col gap-4">
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">New Employee</span>
+</button>
+<div class="flex flex-col gap-1 border-t border-gray-200 dark:border-gray-800 pt-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<p class="text-sm font-medium">Help Center</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined">logout</span>
+<p class="text-sm font-medium">Log Out</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-8">
+<div class="mx-auto max-w-7xl">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 items-center">
+<a class="text-gray-500 dark:text-gray-400 text-sm font-medium" href="#">Admin</a>
+<span class="text-gray-500 dark:text-gray-400 text-sm font-medium">/</span>
+<a class="text-gray-500 dark:text-gray-400 text-sm font-medium" href="#">Reports</a>
+<span class="text-gray-500 dark:text-gray-400 text-sm font-medium">/</span>
+<span class="text-gray-900 dark:text-white text-sm font-medium">Yearly Leave Usage</span>
+</div>
+<!-- PageHeading -->
+<div class="flex flex-wrap justify-between items-center gap-4 mt-4">
+<div class="flex min-w-72 flex-col gap-2">
+<p class="text-gray-900 dark:text-white text-3xl font-bold leading-tight tracking-tight">Yearly Leave Usage Report</p>
+<p class="text-gray-500 dark:text-gray-400 text-base font-normal leading-normal">View and analyze employee leave usage for a selected year.</p>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 text-sm font-bold leading-normal tracking-[0.015em] border border-gray-300 dark:border-gray-700 gap-2">
+<span class="material-symbols-outlined text-base">download</span>
+<span class="truncate">Export Report</span>
+</button>
+</div>
+<!-- Filter Bar -->
+<div class="mt-6 flex flex-wrap gap-4 items-center rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-background-dark p-4">
+<div class="flex gap-2 items-center">
+<label class="text-sm font-medium text-gray-700 dark:text-gray-300" for="year">Year</label>
+<select class="w-32 rounded-lg border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-primary focus:border-primary text-sm" id="year">
+<option>2024</option>
+<option selected="">2023</option>
+<option>2022</option>
+</select>
+</div>
+<div class="flex gap-2 items-center">
+<label class="text-sm font-medium text-gray-700 dark:text-gray-300" for="employee">Employee</label>
+<input class="w-64 rounded-lg border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-primary focus:border-primary text-sm" id="employee" placeholder="Search employee or department" type="text"/>
+</div>
+<div class="flex gap-2 items-center">
+<label class="text-sm font-medium text-gray-700 dark:text-gray-300" for="leave-type">Leave Type</label>
+<select class="w-48 rounded-lg border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-primary focus:border-primary text-sm" id="leave-type">
+<option>All Types</option>
+<option>Vacation</option>
+<option>Sick Leave</option>
+<option>Personal</option>
+</select>
+</div>
+<div class="flex gap-2 ml-auto">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 text-sm font-bold leading-normal">
+<span class="truncate">Reset</span>
+</button>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal">
+<span class="truncate">Generate Report</span>
+</button>
+</div>
+</div>
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 mt-6">
+<div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-background-dark p-5">
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">Total Leave Days (2023)</p>
+<p class="text-3xl font-bold text-gray-900 dark:text-white mt-2">1,245</p>
+</div>
+<div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-background-dark p-5">
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">Top Leave Type</p>
+<p class="text-3xl font-bold text-gray-900 dark:text-white mt-2">Sick Leave</p>
+</div>
+<div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-background-dark p-5">
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400">Employees on Leave (Today)</p>
+<p class="text-3xl font-bold text-gray-900 dark:text-white mt-2">8</p>
+</div>
+</div>
+<!-- Chart -->
+<div class="mt-6 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-background-dark p-6">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white">Monthly Leave Trends for 2023</h3>
+<div class="mt-4 h-80 w-full">
+<img class="h-full w-full object-contain" data-alt="A bar chart showing monthly leave trends for the year 2023, with bars representing leave days and x-axis for months." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuSNSBZT0unWfIl2HinPcZydq1oUHqBQ_OXMjVReD_QdlBTyRH45Sq30jDlBRCosm2IGnMWKjAt3pACWLs2loh2l_MgEXf_hc3v2P6XE5fVUBw0JcJD2KjWrZyvJTLUwFpmZYWg6MjcrZ_44FEzwC3vwQhI256GAJVbJ8sMIaTHG1CiwPDXQlksp5Jp1E4OzhOjkmMGZJyAnK_qOoFVZ0AofSFdJMVv6auYTKzo7ZsObBTv0ie7M8OZSMpUE0yT_4KixGu5iYamcw"/>
+</div>
+</div>
+<!-- Data Table -->
+<div class="mt-6 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-background-dark">
+<div class="p-4 flex justify-between items-center border-b border-gray-200 dark:border-gray-800">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white">Detailed Leave Report</h3>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+<input class="w-64 rounded-lg border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 pl-10 text-gray-900 dark:text-white focus:ring-primary focus:border-primary text-sm" placeholder="Search employee..." type="text"/>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+<thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-800 dark:text-gray-400">
+<tr>
+<th class="px-6 py-3" scope="col">Employee Name</th>
+<th class="px-6 py-3" scope="col">Employee ID</th>
+<th class="px-6 py-3" scope="col">Department</th>
+<th class="px-6 py-3 text-right" scope="col">Vacation</th>
+<th class="px-6 py-3 text-right" scope="col">Sick Leave</th>
+<th class="px-6 py-3 text-right" scope="col">Personal</th>
+<th class="px-6 py-3 text-right" scope="col">Total Days</th>
+</tr>
+</thead>
+<tbody>
+<tr class="bg-white dark:bg-background-dark border-b dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900/50">
+<th class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white" scope="row">Olivia Rhye</th>
+<td class="px-6 py-4">EMP-001</td>
+<td class="px-6 py-4">Engineering</td>
+<td class="px-6 py-4 text-right">10</td>
+<td class="px-6 py-4 text-right">5</td>
+<td class="px-6 py-4 text-right">2</td>
+<td class="px-6 py-4 text-right font-bold text-gray-800 dark:text-gray-200">17</td>
+</tr>
+<tr class="bg-white dark:bg-background-dark border-b dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900/50">
+<th class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white" scope="row">Phoenix Baker</th>
+<td class="px-6 py-4">EMP-002</td>
+<td class="px-6 py-4">Design</td>
+<td class="px-6 py-4 text-right">12</td>
+<td class="px-6 py-4 text-right">2</td>
+<td class="px-6 py-4 text-right">1</td>
+<td class="px-6 py-4 text-right font-bold text-gray-800 dark:text-gray-200">15</td>
+</tr>
+<tr class="bg-white dark:bg-background-dark border-b dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900/50">
+<th class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white" scope="row">Lana Steiner</th>
+<td class="px-6 py-4">EMP-003</td>
+<td class="px-6 py-4">Product</td>
+<td class="px-6 py-4 text-right">8</td>
+<td class="px-6 py-4 text-right">8</td>
+<td class="px-6 py-4 text-right">0</td>
+<td class="px-6 py-4 text-right font-bold text-gray-800 dark:text-gray-200">16</td>
+</tr>
+<tr class="bg-white dark:bg-background-dark border-b dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900/50">
+<th class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white" scope="row">Demi Wilkinson</th>
+<td class="px-6 py-4">EMP-004</td>
+<td class="px-6 py-4">Operations</td>
+<td class="px-6 py-4 text-right">15</td>
+<td class="px-6 py-4 text-right">1</td>
+<td class="px-6 py-4 text-right">3</td>
+<td class="px-6 py-4 text-right font-bold text-gray-800 dark:text-gray-200">19</td>
+</tr>
+<tr class="bg-white dark:bg-background-dark hover:bg-gray-50 dark:hover:bg-gray-900/50">
+<th class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white" scope="row">Candice Wu</th>
+<td class="px-6 py-4">EMP-005</td>
+<td class="px-6 py-4">Marketing</td>
+<td class="px-6 py-4 text-right">5</td>
+<td class="px-6 py-4 text-right">3</td>
+<td class="px-6 py-4 text-right">2</td>
+<td class="px-6 py-4 text-right font-bold text-gray-800 dark:text-gray-200">10</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 flex justify-between items-center text-sm">
+<span class="text-gray-700 dark:text-gray-300">Showing 1 to 5 of 86 results</span>
+<div class="inline-flex items-center -space-x-px">
+<a class="px-3 py-2 ml-0 leading-tight text-gray-500 bg-white border border-gray-300 rounded-l-lg hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white" href="#">Previous</a>
+<a class="px-3 py-2 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white" href="#">1</a>
+<a class="px-3 py-2 leading-tight text-primary bg-primary/10 border border-primary hover:bg-primary/20 hover:text-primary-700 dark:border-primary dark:text-white dark:bg-primary/30" href="#">2</a>
+<a class="px-3 py-2 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white" href="#">3</a>
+<span class="px-3 py-2 leading-tight text-gray-500 bg-white border border-gray-300 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400">...</span>
+<a class="px-3 py-2 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white" href="#">18</a>
+<a class="px-3 py-2 leading-tight text-gray-500 bg-white border border-gray-300 rounded-r-lg hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white" href="#">Next</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

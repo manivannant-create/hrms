@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Leave Entitlement Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#1F2937] dark:text-gray-200">
+<div class="relative flex min-h-screen w-full">
+<!-- SideNavBar -->
+<aside class="flex w-64 flex-col bg-white dark:bg-background-dark/50 border-r border-gray-200 dark:border-gray-800 p-4">
+<div class="flex items-center gap-3 mb-8">
+<div class="bg-primary/20 text-primary p-2 rounded-lg">
+<span class="material-symbols-outlined !text-3xl">corporate_fare</span>
+</div>
+<h1 class="text-xl font-bold text-[#111418] dark:text-white">HRMS Corp</h1>
+</div>
+<div class="flex flex-col justify-between flex-1">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer">
+<span class="material-symbols-outlined text-[#111418] dark:text-gray-300">dashboard</span>
+<p class="text-[#111418] dark:text-gray-300 text-sm font-medium">Dashboard</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer">
+<span class="material-symbols-outlined text-[#111418] dark:text-gray-300">groups</span>
+<p class="text-[#111418] dark:text-gray-300 text-sm font-medium">Employees</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 dark:bg-primary/20 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">hourglass_top</span>
+<p class="text-sm font-bold">Leave Management</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer">
+<span class="material-symbols-outlined text-[#111418] dark:text-gray-300">lab_profile</span>
+<p class="text-[#111418] dark:text-gray-300 text-sm font-medium">Reports</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer">
+<span class="material-symbols-outlined text-[#111418] dark:text-gray-300">settings</span>
+<p class="text-[#111418] dark:text-gray-300 text-sm font-medium">Settings</p>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3 px-3 py-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Admin user avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBUne8qX2_e1ja8VLFPm96_Hoan4wM0-M9dQxpbidBVkIyK5Tz-zUb_xV9An7SupdA0OCdSN8H5PNjLlV94sUPYQCeBDVFi5oqykUNPx0GjvTSA71bvJdLPfFXqqOsZQlgTJB8COHhm4eLzMwdB0DBbxuIZWR4313iJgD-4t52vG22p_vjlssSsV4fpYvC9eWRIYii_-a1r2UfPDWsvocsBQIT_D2TRuazjTJGM1UrVXYQl3dOcshZyPEw4DRdeicykLoh78f9Jj4g");'></div>
+<div class="flex flex-col">
+<h1 class="text-[#111418] dark:text-white text-base font-medium leading-normal">Olivia Rhye</h1>
+<p class="text-[#617589] dark:text-gray-400 text-sm font-normal leading-normal">HR Administrator</p>
+</div>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer">
+<span class="material-symbols-outlined text-[#111418] dark:text-gray-300">logout</span>
+<p class="text-[#111418] dark:text-gray-300 text-sm font-medium">Logout</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-8 overflow-auto">
+<div class="max-w-7xl mx-auto">
+<!-- PageHeading & ButtonGroup -->
+<div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+<p class="text-[#111418] dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Leave Entitlement Management</p>
+<div class="flex flex-1 gap-3 flex-wrap justify-end min-w-[200px]">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-white dark:bg-gray-700 text-[#111418] dark:text-white text-sm font-bold leading-normal tracking-[0.015em] border border-gray-300 dark:border-gray-600">
+<span class="truncate">Bulk Update</span>
+</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Save Changes</span>
+</button>
+</div>
+</div>
+<!-- Filters: SearchBar & Chips -->
+<div class="bg-white dark:bg-background-dark/50 p-4 rounded-xl border border-gray-200 dark:border-gray-800 mb-6">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="md:col-span-2">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#617589] flex bg-[#f0f2f4] dark:bg-gray-700 items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-[#111418] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-[#f0f2f4] dark:bg-gray-700 h-full placeholder:text-[#617589] dark:placeholder:text-gray-400 px-4 text-base font-normal leading-normal" placeholder="Search by employee name or ID" value=""/>
+</div>
+</label>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex h-12 w-full items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-gray-700 text-sm font-medium text-gray-700 dark:text-gray-200 border border-gray-300 dark:border-gray-600">Apply Filters</button>
+<button class="flex h-12 w-full items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-gray-700 text-sm font-medium text-gray-700 dark:text-gray-200 border border-gray-300 dark:border-gray-600">Reset</button>
+</div>
+</div>
+<div class="flex gap-3 pt-4 overflow-x-auto">
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#f0f2f4] dark:bg-gray-700 px-3">
+<span class="material-symbols-outlined text-[#111418] dark:text-gray-300 !text-base">filter_list</span>
+<p class="text-[#111418] dark:text-gray-300 text-sm font-medium">Leave Type: All</p>
+<span class="material-symbols-outlined text-[#111418] dark:text-gray-300 !text-base">expand_more</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#f0f2f4] dark:bg-gray-700 px-3">
+<span class="material-symbols-outlined text-[#111418] dark:text-gray-300 !text-base">domain</span>
+<p class="text-[#111418] dark:text-gray-300 text-sm font-medium">Department: All</p>
+<span class="material-symbols-outlined text-[#111418] dark:text-gray-300 !text-base">expand_more</span>
+</button>
+<button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#f0f2f4] dark:bg-gray-700 px-3">
+<span class="material-symbols-outlined text-[#111418] dark:text-gray-300 !text-base">calendar_month</span>
+<p class="text-[#111418] dark:text-gray-300 text-sm font-medium">Year: 2024</p>
+<span class="material-symbols-outlined text-[#111418] dark:text-gray-300 !text-base">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Main Data Table -->
+<div class="bg-white dark:bg-background-dark/50 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+<thead class="text-xs text-gray-700 dark:text-gray-300 uppercase bg-gray-50 dark:bg-gray-700/50">
+<tr>
+<th class="p-4" scope="col"><input class="form-checkbox rounded border-gray-300 text-primary focus:ring-primary/50" type="checkbox"/></th>
+<th class="px-6 py-3" scope="col">Employee</th>
+<th class="px-6 py-3" scope="col">Leave Type</th>
+<th class="px-6 py-3" scope="col">Total Allocated</th>
+<th class="px-6 py-3" scope="col">Leaves Used</th>
+<th class="px-6 py-3" scope="col">Remaining Balance</th>
+<th class="px-6 py-3" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="bg-white dark:bg-transparent border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800/50">
+<td class="p-4"><input class="form-checkbox rounded border-gray-300 text-primary focus:ring-primary/50" type="checkbox"/></td>
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">John Doe (EMP001)</td>
+<td class="px-6 py-4">Casual Leave</td>
+<td class="px-6 py-4">
+<input class="form-input w-20 p-1 text-center rounded border-gray-300 dark:border-gray-600 bg-transparent focus:ring-primary/50 focus:border-primary" type="number" value="20"/>
+</td>
+<td class="px-6 py-4">5</td>
+<td class="px-6 py-4 font-bold text-green-600">15</td>
+<td class="px-6 py-4 flex items-center gap-2">
+<button class="p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300"><span class="material-symbols-outlined !text-xl">edit</span></button>
+<button class="p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300"><span class="material-symbols-outlined !text-xl">history</span></button>
+</td>
+</tr>
+<tr class="bg-white dark:bg-transparent border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800/50">
+<td class="p-4"><input class="form-checkbox rounded border-gray-300 text-primary focus:ring-primary/50" type="checkbox"/></td>
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">Jane Smith (EMP002)</td>
+<td class="px-6 py-4">Sick Leave</td>
+<td class="px-6 py-4">
+<input class="form-input w-20 p-1 text-center rounded border-gray-300 dark:border-gray-600 bg-transparent focus:ring-primary/50 focus:border-primary" type="number" value="12"/>
+</td>
+<td class="px-6 py-4">8</td>
+<td class="px-6 py-4 font-bold text-amber-600">4</td>
+<td class="px-6 py-4 flex items-center gap-2">
+<button class="p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300"><span class="material-symbols-outlined !text-xl">edit</span></button>
+<button class="p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300"><span class="material-symbols-outlined !text-xl">history</span></button>
+</td>
+</tr>
+<tr class="bg-white dark:bg-transparent border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800/50">
+<td class="p-4"><input class="form-checkbox rounded border-gray-300 text-primary focus:ring-primary/50" type="checkbox"/></td>
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">Robert Johnson (EMP003)</td>
+<td class="px-6 py-4">Work From Home</td>
+<td class="px-6 py-4">
+<input class="form-input w-20 p-1 text-center rounded border-gray-300 dark:border-gray-600 bg-transparent focus:ring-primary/50 focus:border-primary" type="number" value="24"/>
+</td>
+<td class="px-6 py-4">25</td>
+<td class="px-6 py-4 font-bold text-red-600">-1</td>
+<td class="px-6 py-4 flex items-center gap-2">
+<button class="p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300"><span class="material-symbols-outlined !text-xl">edit</span></button>
+<button class="p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300"><span class="material-symbols-outlined !text-xl">history</span></button>
+</td>
+</tr>
+<tr class="bg-white dark:bg-transparent border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800/50">
+<td class="p-4"><input class="form-checkbox rounded border-gray-300 text-primary focus:ring-primary/50" type="checkbox"/></td>
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">Emily Davis (EMP004)</td>
+<td class="px-6 py-4">Casual Leave</td>
+<td class="px-6 py-4">
+<input class="form-input w-20 p-1 text-center rounded border-gray-300 dark:border-gray-600 bg-transparent focus:ring-primary/50 focus:border-primary" type="number" value="20"/>
+</td>
+<td class="px-6 py-4">0</td>
+<td class="px-6 py-4 font-bold text-green-600">20</td>
+<td class="px-6 py-4 flex items-center gap-2">
+<button class="p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300"><span class="material-symbols-outlined !text-xl">edit</span></button>
+<button class="p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300"><span class="material-symbols-outlined !text-xl">history</span></button>
+</td>
+</tr>
+<tr class="bg-white dark:bg-transparent hover:bg-gray-50 dark:hover:bg-gray-800/50">
+<td class="p-4"><input class="form-checkbox rounded border-gray-300 text-primary focus:ring-primary/50" type="checkbox"/></td>
+<td class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">Michael Brown (EMP005)</td>
+<td class="px-6 py-4">Optional Holiday</td>
+<td class="px-6 py-4">
+<input class="form-input w-20 p-1 text-center rounded border-gray-300 dark:border-gray-600 bg-transparent focus:ring-primary/50 focus:border-primary" type="number" value="2"/>
+</td>
+<td class="px-6 py-4">1</td>
+<td class="px-6 py-4 font-bold text-amber-600">1</td>
+<td class="px-6 py-4 flex items-center gap-2">
+<button class="p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300"><span class="material-symbols-outlined !text-xl">edit</span></button>
+<button class="p-1.5 rounded hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300"><span class="material-symbols-outlined !text-xl">history</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

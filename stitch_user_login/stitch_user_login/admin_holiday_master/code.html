@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Holiday Management - HRMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+              "surface-light": "#ffffff",
+              "surface-dark": "#182531",
+              "text-light-primary": "#111418",
+              "text-dark-primary": "#f6f7f8",
+              "text-light-secondary": "#617589",
+              "text-dark-secondary": "#a9b8c7",
+              "border-light": "#dbe0e6",
+              "border-dark": "#364656",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-text-light-primary dark:text-dark-primary">
+<div class="flex min-h-screen w-full">
+<!-- SideNavBar -->
+<aside class="flex w-64 flex-col border-r border-border-light bg-surface-light dark:border-border-dark dark:bg-surface-dark">
+<div class="flex h-16 shrink-0 items-center justify-center border-b border-border-light px-4 dark:border-border-dark">
+<h1 class="text-2xl font-bold tracking-tight text-primary">HRMS</h1>
+</div>
+<div class="flex flex-1 flex-col justify-between p-4">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Admin user avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD98sNC--hgZxo7RNVJowL_Jf9k6L6lAQkzozetzHnD5qtYJ93TqjXtkzqoIiKEJHiJrQeUuhjk62hIxdSbO2aXD3p7KlUq4vZHW5qdOGLeOQLRCBfdXfqtZ8Cygr4JCvv8VFSnxXij7UehHyw6i2eEVbe8i7DR8LdNtjuI58e5i_v7cDW1EdbOhV5yFHI8Vn8KZR1eldcC1TYfrzx0QZgX1muIhCQQNIpUPAIuHQPhmDwlAIEChbSVjPwFHbJrzBJhQQJ3lsqR924");'></div>
+<div class="flex flex-col">
+<h2 class="text-base font-medium leading-normal text-text-light-primary dark:text-dark-primary">Admin Name</h2>
+<p class="text-sm font-normal leading-normal text-text-light-secondary dark:text-dark-secondary">HR Administrator</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-text-light-secondary transition-all hover:bg-primary/20 hover:text-primary dark:text-dark-secondary dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-text-light-secondary transition-all hover:bg-primary/20 hover:text-primary dark:text-dark-secondary dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Employees</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-text-light-secondary transition-all hover:bg-primary/20 hover:text-primary dark:text-dark-secondary dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-sm font-medium">Leave</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-text-light-secondary transition-all hover:bg-primary/20 hover:text-primary dark:text-dark-secondary dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">wallet</span>
+<span class="text-sm font-medium">Payroll</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg bg-primary/20 px-3 py-2 font-medium text-primary transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="text-sm font-medium">Configuration</span>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-text-light-secondary transition-all hover:bg-primary/20 hover:text-primary dark:text-dark-secondary dark:hover:text-primary" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="text-sm font-medium">Help</span>
+</a>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] transition-opacity hover:opacity-90">
+<span class="material-symbols-outlined mr-2">logout</span>
+<span class="truncate">Logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex flex-1 flex-col">
+<div class="flex-1 space-y-8 p-6 md:p-8 lg:p-10">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap items-center gap-2">
+<a class="text-base font-medium text-text-light-secondary dark:text-dark-secondary" href="#">Admin</a>
+<span class="text-base font-medium text-text-light-secondary dark:text-dark-secondary">/</span>
+<a class="text-base font-medium text-text-light-secondary dark:text-dark-secondary" href="#">Configuration</a>
+<span class="text-base font-medium text-text-light-secondary dark:text-dark-secondary">/</span>
+<span class="text-base font-medium text-text-light-primary dark:text-dark-primary">Holidays</span>
+</div>
+<!-- PageHeading -->
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex min-w-72 flex-col gap-2">
+<p class="text-4xl font-black leading-tight tracking-[-0.033em] text-text-light-primary dark:text-dark-primary">Holiday Management</p>
+<p class="text-base font-normal leading-normal text-text-light-secondary dark:text-dark-secondary">View, add, and manage company holidays for the year.</p>
+</div>
+<button class="flex h-10 min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg bg-primary px-4 text-sm font-bold leading-normal tracking-[0.015em] text-white transition-opacity hover:opacity-90">
+<span class="material-symbols-outlined text-base">add</span>
+<span class="truncate">Add New Holiday</span>
+</button>
+</div>
+<!-- ToolBar & Table Container -->
+<div class="rounded-xl border border-border-light bg-surface-light dark:border-border-dark dark:bg-surface-dark">
+<!-- ToolBar -->
+<div class="flex flex-wrap items-center justify-between gap-4 border-b border-border-light p-4 dark:border-border-dark">
+<div class="relative flex-1">
+<span class="material-symbols-outlined pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-light-secondary dark:text-dark-secondary">search</span>
+<input class="h-10 w-full max-w-sm rounded-lg border border-border-light bg-transparent pl-10 pr-4 text-text-light-primary dark:border-border-dark dark:text-dark-primary dark:placeholder:text-dark-secondary" placeholder="Search by holiday name..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-sm font-medium text-text-light-secondary dark:text-dark-secondary">Year:</span>
+<select class="h-10 rounded-lg border border-border-light bg-transparent px-3 text-text-light-primary dark:border-border-dark dark:bg-surface-dark dark:text-dark-primary">
+<option>2024</option>
+<option>2023</option>
+<option>2022</option>
+</select>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto">
+<table class="w-full">
+<thead>
+<tr class="border-b border-border-light dark:border-border-dark">
+<th class="px-6 py-4 text-left text-sm font-medium uppercase tracking-wider text-text-light-secondary dark:text-dark-secondary">Holiday Name</th>
+<th class="px-6 py-4 text-left text-sm font-medium uppercase tracking-wider text-text-light-secondary dark:text-dark-secondary">Date</th>
+<th class="px-6 py-4 text-right text-sm font-medium uppercase tracking-wider text-text-light-secondary dark:text-dark-secondary">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-border-light dark:border-border-dark">
+<td class="px-6 py-4 text-sm font-normal text-text-light-primary dark:text-dark-primary">New Year's Day</td>
+<td class="px-6 py-4 text-sm font-normal text-text-light-secondary dark:text-dark-secondary">January 1, 2024</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-text-light-secondary transition-colors hover:text-primary dark:text-dark-secondary dark:hover:text-primary">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-text-light-secondary transition-colors hover:text-red-500 dark:text-dark-secondary dark:hover:text-red-500">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="border-b border-border-light dark:border-border-dark">
+<td class="px-6 py-4 text-sm font-normal text-text-light-primary dark:text-dark-primary">Martin Luther King Jr. Day</td>
+<td class="px-6 py-4 text-sm font-normal text-text-light-secondary dark:text-dark-secondary">January 15, 2024</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-text-light-secondary transition-colors hover:text-primary dark:text-dark-secondary dark:hover:text-primary">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-text-light-secondary transition-colors hover:text-red-500 dark:text-dark-secondary dark:hover:text-red-500">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="border-b border-border-light dark:border-border-dark">
+<td class="px-6 py-4 text-sm font-normal text-text-light-primary dark:text-dark-primary">Memorial Day</td>
+<td class="px-6 py-4 text-sm font-normal text-text-light-secondary dark:text-dark-secondary">May 27, 2024</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-text-light-secondary transition-colors hover:text-primary dark:text-dark-secondary dark:hover:text-primary">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-text-light-secondary transition-colors hover:text-red-500 dark:text-dark-secondary dark:hover:text-red-500">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="border-b border-border-light dark:border-border-dark">
+<td class="px-6 py-4 text-sm font-normal text-text-light-primary dark:text-dark-primary">Independence Day</td>
+<td class="px-6 py-4 text-sm font-normal text-text-light-secondary dark:text-dark-secondary">July 4, 2024</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-text-light-secondary transition-colors hover:text-primary dark:text-dark-secondary dark:hover:text-primary">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-text-light-secondary transition-colors hover:text-red-500 dark:text-dark-secondary dark:hover:text-red-500">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 text-sm font-normal text-text-light-primary dark:text-dark-primary">Labor Day</td>
+<td class="px-6 py-4 text-sm font-normal text-text-light-secondary dark:text-dark-secondary">September 2, 2024</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-text-light-secondary transition-colors hover:text-primary dark:text-dark-secondary dark:hover:text-primary">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-text-light-secondary transition-colors hover:text-red-500 dark:text-dark-secondary dark:hover:text-red-500">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between border-t border-border-light p-4 dark:border-border-dark">
+<span class="text-sm text-text-light-secondary dark:text-dark-secondary">Showing 1 to 5 of 10 entries</span>
+<div class="flex items-center gap-2">
+<button class="flex h-8 w-8 items-center justify-center rounded-lg border border-border-light bg-surface-light text-text-light-primary transition-colors hover:bg-background-light dark:border-border-dark dark:bg-surface-dark dark:text-dark-primary dark:hover:bg-background-dark">
+<span class="material-symbols-outlined text-xl">chevron_left</span>
+</button>
+<button class="flex h-8 w-8 items-center justify-center rounded-lg border border-primary bg-primary text-sm font-medium text-white">1</button>
+<button class="flex h-8 w-8 items-center justify-center rounded-lg border border-border-light bg-surface-light text-sm font-medium text-text-light-primary transition-colors hover:bg-background-light dark:border-border-dark dark:bg-surface-dark dark:text-dark-primary dark:hover:bg-background-dark">2</button>
+<button class="flex h-8 w-8 items-center justify-center rounded-lg border border-border-light bg-surface-light text-text-light-primary transition-colors hover:bg-background-light dark:border-border-dark dark:bg-surface-dark dark:text-dark-primary dark:hover:bg-background-dark">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

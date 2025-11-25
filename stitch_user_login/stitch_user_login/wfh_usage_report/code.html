@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Work From Home Usage Report</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+    </style>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+              "teal": "#4DB6AC",
+              "green": "#2E7D32",
+              "medium-gray": "#6C757D",
+              "dark-gray": "#212529"
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full">
+<!-- SideNavBar -->
+<aside class="flex h-screen min-h-full flex-col bg-white dark:bg-background-dark dark:border-r dark:border-slate-800 w-64 p-4 sticky top-0">
+<div class="flex flex-col gap-4 flex-grow">
+<div class="flex items-center gap-3 p-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Admin user avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD7s8Dgrqc-k1QxHqO7Tk--lxBnHDa2PA7G27xqI0jEFp0Vwc6tIhlssqf-R1Ye1LGti_SR6uGC-FAp8jaYlkffWz8fZ5d8A8eXqmFSYyxaksqOV1fPwOJGF0hsGjc1MHD5vWobbyQAR5VLbqNGOBYs83lERyjv0SN6cMSBH5DOGqMQwq9Tmd9SA7o9J72Nw3oC52ZNYvq5KyHJ_xRBSe6cqR0sqXED-Qo5_UYztqkazE2xDFVFNJLL8BuqLj33AwMRjQ1bJdQPtI4");'></div>
+<div class="flex flex-col">
+<h1 class="text-dark-gray dark:text-gray-200 text-base font-medium leading-normal">Alex Weber</h1>
+<p class="text-medium-gray dark:text-gray-400 text-sm font-normal leading-normal">HR Manager</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5" href="#">
+<span class="material-symbols-outlined text-dark-gray dark:text-gray-300">dashboard</span>
+<p class="text-dark-gray dark:text-gray-300 text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5" href="#">
+<span class="material-symbols-outlined text-dark-gray dark:text-gray-300">group</span>
+<p class="text-dark-gray dark:text-gray-300 text-sm font-medium leading-normal">Employees</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5" href="#">
+<span class="material-symbols-outlined text-dark-gray dark:text-gray-300">calendar_month</span>
+<p class="text-dark-gray dark:text-gray-300 text-sm font-medium leading-normal">Leave</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 dark:bg-primary/20" href="#">
+<span class="material-symbols-outlined text-primary dark:text-primary">bar_chart</span>
+<p class="text-primary dark:text-primary text-sm font-bold leading-normal">Reports</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5" href="#">
+<span class="material-symbols-outlined text-dark-gray dark:text-gray-300">settings</span>
+<p class="text-dark-gray dark:text-gray-300 text-sm font-medium leading-normal">Settings</p>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5" href="#">
+<span class="material-symbols-outlined text-dark-gray dark:text-gray-300">help</span>
+<p class="text-dark-gray dark:text-gray-300 text-sm font-medium leading-normal">Help Center</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/5" href="#">
+<span class="material-symbols-outlined text-dark-gray dark:text-gray-300">logout</span>
+<p class="text-dark-gray dark:text-gray-300 text-sm font-medium leading-normal">Logout</p>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-8">
+<div class="max-w-7xl mx-auto">
+<!-- PageHeading -->
+<header class="flex flex-wrap justify-between items-center gap-4 mb-6">
+<div class="flex flex-col gap-1">
+<h1 class="text-dark-gray dark:text-white text-3xl font-bold leading-tight">Work From Home Usage Report</h1>
+<p class="text-medium-gray dark:text-gray-400 text-base font-normal leading-normal">Analyze WFH patterns across the organization.</p>
+</div>
+<button class="flex items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-wide hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined !text-xl">download</span>
+<span class="truncate">Export Report</span>
+</button>
+</header>
+<!-- Filter Bar -->
+<div class="bg-white dark:bg-background-dark dark:border dark:border-slate-800 rounded-xl p-4 mb-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 items-end">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-dark-gray dark:text-gray-300" for="date-range">Date Range</label>
+<div class="flex items-center border border-gray-200 dark:border-slate-700 rounded-lg h-12 w-full bg-background-light dark:bg-slate-800 px-3">
+<span class="material-symbols-outlined text-medium-gray dark:text-gray-400">calendar_today</span>
+<input class="form-input flex-1 border-0 bg-transparent text-dark-gray dark:text-white placeholder:text-medium-gray focus:ring-0" id="date-range" type="text" value="Aug 5, 2024 - Sep 7, 2024"/>
+</div>
+</div>
+<div class="flex flex-col gap-2 lg:col-span-2 xl:col-span-2">
+<label class="text-sm font-medium text-dark-gray dark:text-gray-300" for="search-filter">Filter by Employee, Team, or Department</label>
+<div class="flex w-full flex-1 items-stretch rounded-lg h-12">
+<div class="text-medium-gray dark:text-gray-400 flex bg-background-light dark:bg-slate-800 items-center justify-center pl-4 rounded-l-lg border border-gray-200 dark:border-slate-700 border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-dark-gray dark:text-white focus:outline-0 focus:ring-0 border border-gray-200 dark:border-slate-700 bg-background-light dark:bg-slate-800 focus:border-primary h-full placeholder:text-medium-gray px-4 border-l-0 text-base font-normal leading-normal" id="search-filter" placeholder="Search..." value=""/>
+</div>
+</div>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 bg-primary/20 text-primary dark:bg-primary/30 dark:text-primary text-sm font-bold leading-normal tracking-wide hover:bg-primary/30 dark:hover:bg-primary/40 transition-colors">
+<span class="truncate">Apply Filters</span>
+</button>
+</div>
+</div>
+<!-- Summary Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<div class="bg-white dark:bg-background-dark dark:border dark:border-slate-800 rounded-xl p-6">
+<p class="text-sm font-medium text-medium-gray dark:text-gray-400">Total WFH Days</p>
+<p class="text-4xl font-bold text-dark-gray dark:text-white mt-2">1,204</p>
+</div>
+<div class="bg-white dark:bg-background-dark dark:border dark:border-slate-800 rounded-xl p-6">
+<p class="text-sm font-medium text-medium-gray dark:text-gray-400">Avg. Days / Employee</p>
+<p class="text-4xl font-bold text-dark-gray dark:text-white mt-2">8.6</p>
+</div>
+<div class="bg-white dark:bg-background-dark dark:border dark:border-slate-800 rounded-xl p-6">
+<p class="text-sm font-medium text-medium-gray dark:text-gray-400">Most Frequent Day</p>
+<p class="text-4xl font-bold text-dark-gray dark:text-white mt-2">Friday</p>
+</div>
+<div class="bg-white dark:bg-background-dark dark:border dark:border-slate-800 rounded-xl p-6">
+<p class="text-sm font-medium text-medium-gray dark:text-gray-400">Unique Employees</p>
+<p class="text-4xl font-bold text-dark-gray dark:text-white mt-2">140</p>
+</div>
+</div>
+<!-- Data Visualization Chart -->
+<div class="bg-white dark:bg-background-dark dark:border dark:border-slate-800 rounded-xl p-6 mb-8">
+<h3 class="text-lg font-bold text-dark-gray dark:text-white mb-1">WFH Days by Week</h3>
+<p class="text-sm text-medium-gray dark:text-gray-400 mb-6">Trends over the selected date range.</p>
+<div class="h-80 w-full">
+<img class="w-full h-full object-contain" data-alt="A bar chart showing WFH trends over several weeks, with varying bar heights indicating the number of WFH days each week. The bars are blue, and the chart includes axes for weeks and number of days." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABzNetNcEaRPn-SUB6CrtdU1ob5J80fhoFjvtSiMjGR-33pzNP7huuXq2JY49UvOpEJsz2Y7DAtIvik8V0nAdo4ZzNk9P9n5IHcF4aY2_64Ru4iuohS_xrAcPgscugXc4-_SxopTEtuMENg8acVYBarCFEAGuuIv2_IY0G_MUv6Zmpf2AsIrqvEwjUG9wWY13Bm6-18mjDHRGG4x5e5liiQrdJ5_5T4_7NsXHa5IpxziJY1oILl3zYrQ9l8U0IybPvq_Zg0MyF8zE"/>
+</div>
+</div>
+<!-- Data Table -->
+<div class="bg-white dark:bg-background-dark dark:border dark:border-slate-800 rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left">
+<thead class="bg-gray-50 dark:bg-slate-800">
+<tr>
+<th class="px-6 py-4 font-bold text-dark-gray dark:text-gray-200" scope="col">Employee Name</th>
+<th class="px-6 py-4 font-bold text-dark-gray dark:text-gray-200" scope="col">Team / Department</th>
+<th class="px-6 py-4 font-bold text-dark-gray dark:text-gray-200" scope="col">Total WFH Days</th>
+<th class="px-6 py-4 font-bold text-dark-gray dark:text-gray-200" scope="col">Last WFH Date</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200 dark:divide-slate-700">
+<tr class="hover:bg-gray-50 dark:hover:bg-slate-800/50">
+<td class="px-6 py-4 whitespace-nowrap text-dark-gray dark:text-white">Olivia Martin</td>
+<td class="px-6 py-4 whitespace-nowrap text-medium-gray dark:text-gray-400">Engineering</td>
+<td class="px-6 py-4 whitespace-nowrap text-dark-gray dark:text-white">12</td>
+<td class="px-6 py-4 whitespace-nowrap text-medium-gray dark:text-gray-400">Sep 6, 2024</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-slate-800/50">
+<td class="px-6 py-4 whitespace-nowrap text-dark-gray dark:text-white">Liam Harris</td>
+<td class="px-6 py-4 whitespace-nowrap text-medium-gray dark:text-gray-400">Marketing</td>
+<td class="px-6 py-4 whitespace-nowrap text-dark-gray dark:text-white">10</td>
+<td class="px-6 py-4 whitespace-nowrap text-medium-gray dark:text-gray-400">Sep 5, 2024</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-slate-800/50">
+<td class="px-6 py-4 whitespace-nowrap text-dark-gray dark:text-white">Ava Clark</td>
+<td class="px-6 py-4 whitespace-nowrap text-medium-gray dark:text-gray-400">Product</td>
+<td class="px-6 py-4 whitespace-nowrap text-dark-gray dark:text-white">9</td>
+<td class="px-6 py-4 whitespace-nowrap text-medium-gray dark:text-gray-400">Sep 6, 2024</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-slate-800/50">
+<td class="px-6 py-4 whitespace-nowrap text-dark-gray dark:text-white">Noah Lewis</td>
+<td class="px-6 py-4 whitespace-nowrap text-medium-gray dark:text-gray-400">Sales</td>
+<td class="px-6 py-4 whitespace-nowrap text-dark-gray dark:text-white">9</td>
+<td class="px-6 py-4 whitespace-nowrap text-medium-gray dark:text-gray-400">Aug 30, 2024</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-slate-800/50">
+<td class="px-6 py-4 whitespace-nowrap text-dark-gray dark:text-white">Emma Walker</td>
+<td class="px-6 py-4 whitespace-nowrap text-medium-gray dark:text-gray-400">Engineering</td>
+<td class="px-6 py-4 whitespace-nowrap text-dark-gray dark:text-white">8</td>
+<td class="px-6 py-4 whitespace-nowrap text-medium-gray dark:text-gray-400">Sep 4, 2024</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between p-4 border-t border-gray-200 dark:border-slate-700">
+<p class="text-sm text-medium-gray dark:text-gray-400">Showing 1 to 5 of 140 results</p>
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center size-9 rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-dark-gray dark:text-white hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined !text-xl">chevron_left</span>
+</button>
+<button class="flex items-center justify-center size-9 rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-dark-gray dark:text-white hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined !text-xl">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Attendance Calendar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#007BFF", // Brand Blue
+              "background-light": "#F8F9FA", // Neutral Gray/Off-White
+              "background-dark": "#101922",
+              "text-light": "#212529", // Dark Charcoal/Navy
+              "text-dark": "#F8F9FA",
+              "present": "#D4EDDA",
+              "leave": "#F8D7DA",
+              "wfh": "#CCE5FF",
+              "holiday": "#FFF3CD"
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark">
+<div class="flex min-h-screen">
+<!-- Side Navigation Bar -->
+<aside class="w-64 flex-shrink-0 bg-white dark:bg-background-dark border-r border-gray-200 dark:border-gray-700 flex flex-col">
+<div class="p-4 flex-grow flex flex-col justify-between">
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-2 px-2">
+<span class="material-symbols-outlined text-primary text-3xl"> work </span>
+<h1 class="text-xl font-bold">HRMS Corp</h1>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3 px-3 py-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDVu7oAz6XcovGJa4wdDWZhb2W-9CsH5Nn-GJMJcDwQLEkMpXKH7-GU4p5XzDqG11CrXuebHpqjmM8VC-4HDDQmJ98Gf5icTUu9BP0GqOsqdoYVVz5fZ36hyJMgOWAyZNC3W0AIyV9NulKCgiUF8PsY3gDJ1oj21PbMM4Eg5ACRPqhSqUwDRx3ylHQVsIjZ3eEUIAaD1pSIUKHICQm_e-4Gydkh73frxJ1fIMTnE4kgOmvJHLQGPt4TToUwymO3pTR8GrjdtB1b4Kg");'></div>
+<div class="flex flex-col">
+<h1 class="text-base font-medium leading-normal">Ravi Kumar</h1>
+<p class="text-sm font-normal leading-normal text-gray-500 dark:text-gray-400">Software Engineer</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded" href="#">
+<span class="material-symbols-outlined text-2xl">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded" href="#">
+<span class="material-symbols-outlined text-2xl">person</span>
+<p class="text-sm font-medium leading-normal">My Profile</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded bg-primary/20 text-primary" href="#">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<p class="text-sm font-medium leading-normal">Attendance</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded" href="#">
+<span class="material-symbols-outlined text-2xl">flight_takeoff</span>
+<p class="text-sm font-medium leading-normal">Leave</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded" href="#">
+<span class="material-symbols-outlined text-2xl">group</span>
+<p class="text-sm font-medium leading-normal">Directory</p>
+</a>
+</nav>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Request Leave</span>
+</button>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded" href="#">
+<span class="material-symbols-outlined text-2xl">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded" href="#">
+<span class="material-symbols-outlined text-2xl">logout</span>
+<p class="text-sm font-medium leading-normal">Logout</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-8">
+<div class="flex flex-col h-full">
+<!-- Page Header -->
+<div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+<div class="flex flex-col gap-1">
+<p class="text-3xl font-bold tracking-tight">Attendance Calendar</p>
+<p class="text-gray-500 dark:text-gray-400 text-base font-normal leading-normal">View and manage your monthly attendance record.</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded h-10 px-4 bg-white dark:bg-gray-800 text-text-light dark:text-text-dark text-sm font-bold leading-normal tracking-[0.015em] border border-gray-300 dark:border-gray-600">
+<span class="truncate">Download Report</span>
+</button>
+</div>
+<!-- Calendar and Legend Container -->
+<div class="flex flex-col xl:flex-row gap-8 flex-1">
+<!-- Calendar Section -->
+<div class="flex-grow bg-white dark:bg-background-dark rounded-xl border border-gray-200 dark:border-gray-700 p-6 flex flex-col">
+<!-- Toolbar -->
+<div class="flex justify-between items-center gap-2 mb-4">
+<div class="flex items-center gap-2">
+<button class="p-2 rounded hover:bg-gray-100 dark:hover:bg-gray-800">
+<span class="material-symbols-outlined text-2xl">chevron_left</span>
+</button>
+<button class="p-2 rounded hover:bg-gray-100 dark:hover:bg-gray-800">
+<span class="material-symbols-outlined text-2xl">chevron_right</span>
+</button>
+<button class="hidden sm:block px-3 py-1.5 border border-gray-300 dark:border-gray-600 rounded text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-800">Today</button>
+</div>
+<p class="text-lg font-bold">August 2024</p>
+<div class="flex gap-2">
+<!-- Placeholder for potential future filters like view type -->
+</div>
+</div>
+<!-- Calendar Grid -->
+<div class="grid grid-cols-7 text-center flex-1">
+<!-- Day Headers -->
+<p class="text-sm font-bold text-gray-500 dark:text-gray-400 p-3">SUN</p>
+<p class="text-sm font-bold text-gray-500 dark:text-gray-400 p-3">MON</p>
+<p class="text-sm font-bold text-gray-500 dark:text-gray-400 p-3">TUE</p>
+<p class="text-sm font-bold text-gray-500 dark:text-gray-400 p-3">WED</p>
+<p class="text-sm font-bold text-gray-500 dark:text-gray-400 p-3">THU</p>
+<p class="text-sm font-bold text-gray-500 dark:text-gray-400 p-3">FRI</p>
+<p class="text-sm font-bold text-gray-500 dark:text-gray-400 p-3">SAT</p>
+<!-- Dates - Example for August 2024 -->
+<div class="text-gray-400 dark:text-gray-600 py-2">28</div>
+<div class="text-gray-400 dark:text-gray-600 py-2">29</div>
+<div class="text-gray-400 dark:text-gray-600 py-2">30</div>
+<div class="text-gray-400 dark:text-gray-600 py-2">31</div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-present text-green-900 font-medium">1</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-present text-green-900 font-medium">2</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-holiday text-yellow-900 font-medium">3</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-holiday text-yellow-900 font-medium">4</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-present text-green-900 font-medium">5</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-present text-green-900 font-medium">6</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-leave text-red-900 font-medium">7</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-leave text-red-900 font-medium">8</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-present text-green-900 font-medium">9</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-holiday text-yellow-900 font-medium">10</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-holiday text-yellow-900 font-medium">11</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-present text-green-900 font-medium">12</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-present text-green-900 font-medium">13</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-wfh text-blue-900 font-medium">14</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-wfh text-blue-900 font-medium">15</button></div>
+<div class="py-2 relative"><button class="w-10 h-10 rounded-full font-medium ring-2 ring-primary bg-white dark:bg-gray-800">16</button> <span class="absolute bottom-1 right-1/2 translate-x-1/2 w-1.5 h-1.5 bg-primary rounded-full"></span> </div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-holiday text-yellow-900 font-medium">17</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-holiday text-yellow-900 font-medium">18</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-present text-green-900 font-medium">19</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-present text-green-900 font-medium">20</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-present text-green-900 font-medium">21</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-present text-green-900 font-medium">22</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-present text-green-900 font-medium">23</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-holiday text-yellow-900 font-medium">24</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-holiday text-yellow-900 font-medium">25</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-present text-green-900 font-medium">26</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-present text-green-900 font-medium">27</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-present text-green-900 font-medium">28</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-present text-green-900 font-medium">29</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-present text-green-900 font-medium">30</button></div>
+<div class="py-2"><button class="w-10 h-10 rounded-full bg-holiday text-yellow-900 font-medium">31</button></div>
+</div>
+</div>
+<!-- Legend Section -->
+<div class="w-full xl:w-72 flex-shrink-0">
+<div class="bg-white dark:bg-background-dark rounded-xl border border-gray-200 dark:border-gray-700 p-6">
+<h3 class="text-lg font-bold mb-4">Legend</h3>
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-present"></div>
+<p class="text-sm">Present</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-leave"></div>
+<p class="text-sm">On Leave</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-wfh"></div>
+<p class="text-sm">Work From Home</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-4 h-4 rounded-full bg-holiday"></div>
+<p class="text-sm">Public Holiday</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-4 h-4 rounded-full border-2 border-primary"></div>
+<p class="text-sm">Today</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

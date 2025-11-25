@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Team Leave Summary Report - HRMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,0..200" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#182431",
+                        "text-primary-light": "#111418",
+                        "text-primary-dark": "#f0f2f4",
+                        "text-secondary-light": "#617589",
+                        "text-secondary-dark": "#9baabf",
+                        "border-light": "#dbe0e6",
+                        "border-dark": "#344456",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full">
+<!-- SideNavBar -->
+<aside class="flex flex-col w-64 bg-surface-light dark:bg-surface-dark border-r border-border-light dark:border-border-dark">
+<div class="flex flex-col gap-4 p-4">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Company Logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBlHlEcUtYlTseNhUgYddSaT0i2EOdXmEXhTIGxR5q9cLI88LsHdnqlpWQMoCXX-vf_1zt1X6pOgYH_YPglIIq4xzsquRIKkp8JPUVQTMl_q1wvaGNCXuSsUb-24kT0ThHjGgbtDY9radTw5zfFUl-aLMP3Ad7riWUiWX8zsvze1LJmLjLliiTQ0fDj6QFCIfMN3l_u5Jnh-BgAM4StOV7wm7kpZ2e_yJ-3fGQdkTg2H7gxXgvIsStYjK-VgyDl8sB6kzXK_cbpsAM");'></div>
+<div class="flex flex-col">
+<h1 class="text-text-primary-light dark:text-text-primary-dark text-base font-medium leading-normal">Admin Portal</h1>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal leading-normal">HRMS</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10" href="#">
+<span class="material-symbols-outlined text-text-primary-light dark:text-text-primary-dark" style="font-size: 24px;">dashboard</span>
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10" href="#">
+<span class="material-symbols-outlined text-text-primary-light dark:text-text-primary-dark" style="font-size: 24px;">group</span>
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium leading-normal">Employees</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10" href="#">
+<span class="material-symbols-outlined text-text-primary-light dark:text-text-primary-dark" style="font-size: 24px;">calendar_month</span>
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium leading-normal">Leave</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10" href="#">
+<span class="material-symbols-outlined text-text-primary-light dark:text-text-primary-dark" style="font-size: 24px;">work</span>
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium leading-normal">Recruitment</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary" href="#">
+<span class="material-symbols-outlined text-primary" style="font-size: 24px; font-variation-settings: 'FILL' 1;">bar_chart</span>
+<p class="text-primary text-sm font-medium leading-normal">Reports</p>
+</a>
+</div>
+</div>
+<div class="mt-auto flex flex-col gap-1 p-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10" href="#">
+<span class="material-symbols-outlined text-text-primary-light dark:text-text-primary-dark" style="font-size: 24px;">settings</span>
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium leading-normal">Settings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10" href="#">
+<span class="material-symbols-outlined text-text-primary-light dark:text-text-primary-dark" style="font-size: 24px;">help</span>
+<p class="text-text-primary-light dark:text-text-primary-dark text-sm font-medium leading-normal">Help</p>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-6 lg:p-8">
+<div class="w-full max-w-7xl mx-auto">
+<!-- PageHeading -->
+<div class="flex flex-wrap justify-between items-start gap-4">
+<div class="flex flex-col gap-2">
+<p class="text-text-primary-light dark:text-text-primary-dark text-3xl font-bold leading-tight tracking-tight">Team Leave Summary Report</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-base font-normal leading-normal">View and analyze leave data across different teams.</p>
+</div>
+</div>
+<!-- ToolBar -->
+<div class="mt-6 flex flex-wrap items-center justify-between gap-4 p-4 bg-surface-light dark:bg-surface-dark rounded-xl border border-border-light dark:border-border-dark">
+<div class="flex flex-wrap items-center gap-4">
+<div class="relative">
+<label class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark" for="date-range">Date Range</label>
+<div class="mt-1 flex items-center gap-2 px-3 py-2 rounded-lg border border-border-light dark:border-border-dark bg-transparent text-text-primary-light dark:text-text-primary-dark">
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark" style="font-size: 20px;">calendar_today</span>
+<span>Jan 1, 2024 - Mar 31, 2024</span>
+</div>
+</div>
+<div class="relative">
+<label class="text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark" for="teams">Teams</label>
+<div class="mt-1 flex items-center gap-2 px-3 py-2 rounded-lg border border-border-light dark:border-border-dark bg-transparent text-text-primary-light dark:text-text-primary-dark">
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark" style="font-size: 20px;">groups</span>
+<span>All Teams</span>
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark" style="font-size: 20px;">arrow_drop_down</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center h-10 w-10 rounded-lg border border-border-light dark:border-border-dark text-text-secondary-light dark:text-text-secondary-dark hover:bg-primary/10 hover:text-primary">
+<span class="material-symbols-outlined" style="font-size: 20px;">download</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-primary text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-4">
+<span class="material-symbols-outlined" style="font-size: 20px;">check</span>
+<span class="truncate">Apply Filters</span>
+</button>
+</div>
+</div>
+<!-- Stats -->
+<div class="mt-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-base font-medium leading-normal">Total Leave Days</p>
+<p class="text-text-primary-light dark:text-text-primary-dark tracking-tight text-3xl font-bold leading-tight">1,204</p>
+<p class="text-green-600 dark:text-green-400 text-sm font-medium leading-normal flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 16px;">arrow_upward</span>
+<span>+5% vs last period</span>
+</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-base font-medium leading-normal">Most Active Team</p>
+<p class="text-text-primary-light dark:text-text-primary-dark tracking-tight text-3xl font-bold leading-tight">Engineering</p>
+<p class="text-red-600 dark:text-red-400 text-sm font-medium leading-normal flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 16px;">arrow_downward</span>
+<span>-2% vs last period</span>
+</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-base font-medium leading-normal">Most Common Type</p>
+<p class="text-text-primary-light dark:text-text-primary-dark tracking-tight text-3xl font-bold leading-tight">Sick Leave</p>
+<p class="text-green-600 dark:text-green-400 text-sm font-medium leading-normal flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 16px;">arrow_upward</span>
+<span>+1.5% vs last period</span>
+</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-base font-medium leading-normal">Avg. Leave/Employee</p>
+<p class="text-text-primary-light dark:text-text-primary-dark tracking-tight text-3xl font-bold leading-tight">8.2</p>
+<p class="text-green-600 dark:text-green-400 text-sm font-medium leading-normal flex items-center gap-1">
+<span class="material-symbols-outlined" style="font-size: 16px;">arrow_upward</span>
+<span>+0.5% vs last period</span>
+</p>
+</div>
+</div>
+</div>
+<!-- Main data section with table and chart -->
+<div class="mt-6 grid grid-cols-1 xl:grid-cols-3 gap-6">
+<!-- Data Table -->
+<div class="xl:col-span-2 bg-surface-light dark:bg-surface-dark rounded-xl border border-border-light dark:border-border-dark p-6">
+<h2 class="text-text-primary-light dark:text-text-primary-dark text-xl font-bold leading-tight">Team Breakdown</h2>
+<div class="mt-4 overflow-x-auto">
+<table class="w-full text-left">
+<thead class="border-b border-border-light dark:border-border-dark">
+<tr>
+<th class="p-3 text-sm font-semibold text-text-secondary-light dark:text-text-secondary-dark">Team</th>
+<th class="p-3 text-sm font-semibold text-text-secondary-light dark:text-text-secondary-dark text-right">Total Days</th>
+<th class="p-3 text-sm font-semibold text-text-secondary-light dark:text-text-secondary-dark text-right">Sick</th>
+<th class="p-3 text-sm font-semibold text-text-secondary-light dark:text-text-secondary-dark text-right">Vacation</th>
+<th class="p-3 text-sm font-semibold text-text-secondary-light dark:text-text-secondary-dark text-right">Unpaid</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light dark:divide-border-dark">
+<tr class="hover:bg-primary/10">
+<td class="p-3 text-sm font-medium text-primary cursor-pointer">Engineering</td>
+<td class="p-3 text-sm text-text-primary-light dark:text-text-primary-dark text-right">450</td>
+<td class="p-3 text-sm text-text-primary-light dark:text-text-primary-dark text-right">180</td>
+<td class="p-3 text-sm text-text-primary-light dark:text-text-primary-dark text-right">250</td>
+<td class="p-3 text-sm text-text-primary-light dark:text-text-primary-dark text-right">20</td>
+</tr>
+<tr class="hover:bg-primary/10">
+<td class="p-3 text-sm font-medium text-primary cursor-pointer">Marketing</td>
+<td class="p-3 text-sm text-text-primary-light dark:text-text-primary-dark text-right">312</td>
+<td class="p-3 text-sm text-text-primary-light dark:text-text-primary-dark text-right">120</td>
+<td class="p-3 text-sm text-text-primary-light dark:text-text-primary-dark text-right">180</td>
+<td class="p-3 text-sm text-text-primary-light dark:text-text-primary-dark text-right">12</td>
+</tr>
+<tr class="hover:bg-primary/10">
+<td class="p-3 text-sm font-medium text-primary cursor-pointer">Sales</td>
+<td class="p-3 text-sm text-text-primary-light dark:text-text-primary-dark text-right">288</td>
+<td class="p-3 text-sm text-text-primary-light dark:text-text-primary-dark text-right">150</td>
+<td class="p-3 text-sm text-text-primary-light dark:text-text-primary-dark text-right">128</td>
+<td class="p-3 text-sm text-text-primary-light dark:text-text-primary-dark text-right">10</td>
+</tr>
+<tr class="hover:bg-primary/10">
+<td class="p-3 text-sm font-medium text-primary cursor-pointer">Support</td>
+<td class="p-3 text-sm text-text-primary-light dark:text-text-primary-dark text-right">154</td>
+<td class="p-3 text-sm text-text-primary-light dark:text-text-primary-dark text-right">80</td>
+<td class="p-3 text-sm text-text-primary-light dark:text-text-primary-dark text-right">70</td>
+<td class="p-3 text-sm text-text-primary-light dark:text-text-primary-dark text-right">4</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Chart -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl border border-border-light dark:border-border-dark p-6">
+<h2 class="text-text-primary-light dark:text-text-primary-dark text-xl font-bold leading-tight">Leave Volume by Month</h2>
+<div class="mt-4 flex items-end justify-around h-64 space-x-4">
+<!-- Placeholder for Bar Chart -->
+<div class="flex flex-col items-center flex-1">
+<div class="w-full flex justify-center items-end h-full gap-1">
+<div class="bg-teal-400 w-1/3 rounded-t" data-alt="Engineering Leave" style="height: 60%"></div>
+<div class="bg-orange-400 w-1/3 rounded-t" data-alt="Marketing Leave" style="height: 45%"></div>
+<div class="bg-purple-400 w-1/3 rounded-t" data-alt="Sales Leave" style="height: 40%"></div>
+</div>
+<span class="mt-2 text-xs text-text-secondary-light dark:text-text-secondary-dark">Jan</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-full flex justify-center items-end h-full gap-1">
+<div class="bg-teal-400 w-1/3 rounded-t" data-alt="Engineering Leave" style="height: 80%"></div>
+<div class="bg-orange-400 w-1/3 rounded-t" data-alt="Marketing Leave" style="height: 55%"></div>
+<div class="bg-purple-400 w-1/3 rounded-t" data-alt="Sales Leave" style="height: 50%"></div>
+</div>
+<span class="mt-2 text-xs text-text-secondary-light dark:text-text-secondary-dark">Feb</span>
+</div>
+<div class="flex flex-col items-center flex-1">
+<div class="w-full flex justify-center items-end h-full gap-1">
+<div class="bg-teal-400 w-1/3 rounded-t" data-alt="Engineering Leave" style="height: 75%"></div>
+<div class="bg-orange-400 w-1/3 rounded-t" data-alt="Marketing Leave" style="height: 65%"></div>
+<div class="bg-purple-400 w-1/3 rounded-t" data-alt="Sales Leave" style="height: 60%"></div>
+</div>
+<span class="mt-2 text-xs text-text-secondary-light dark:text-text-secondary-dark">Mar</span>
+</div>
+</div>
+<div class="mt-4 flex justify-center gap-4 text-xs text-text-secondary-light dark:text-text-secondary-dark">
+<span class="flex items-center gap-2"><span class="size-2 rounded-full bg-teal-400"></span>Engineering</span>
+<span class="flex items-center gap-2"><span class="size-2 rounded-full bg-orange-400"></span>Marketing</span>
+<span class="flex items-center gap-2"><span class="size-2 rounded-full bg-purple-400"></span>Sales</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

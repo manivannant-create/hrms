@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Leave Application Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+              "success": "#28a745",
+              "error": "#dc3545",
+              "warning": "#ffc107"
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-200">
+<div class="relative flex min-h-screen w-full flex-col group/design-root">
+<div class="flex flex-grow">
+<!-- SideNavBar -->
+<aside class="w-64 flex-shrink-0 bg-white dark:bg-background-dark dark:border-r dark:border-gray-700 p-4 hidden lg:flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-3 mb-6">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDJqG2h_iTGaOyhy-0MYTVFcTTZ0flFRCHZTUq_3dCtGGA0OhN0oS5Bf-EBDeu_LFdR2rPQ3xz5Wrf0A54j_gmjfUU-mYaL26zSO1LEsDGVsxuKfA-b_osPAvsNDO2DN87KD1R8fjoJTI7f7wlNk3qzatbWMA4gV-csgr8vZ9lykQ2s0VIZYccLxSXYMljTWf0S3TIcEEgfd9F0xzeBErQ2_-xbzdwWhSSyjgFjo2mzxtFdO0hg0V082z0Z2OfRR4XHriK5qFNV1Q0");'></div>
+<div class="flex flex-col">
+<h1 class="text-[#111418] dark:text-gray-100 text-base font-medium leading-normal">John Doe</h1>
+<p class="text-[#617589] dark:text-gray-400 text-sm font-normal leading-normal">Software Engineer</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-[#111418] dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-[#111418] dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined">person</span>
+<p class="text-sm font-medium leading-normal">My Profile</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_add_on</span>
+<p class="text-sm font-medium leading-normal">Leave</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-[#111418] dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined">group</span>
+<p class="text-sm font-medium leading-normal">Directory</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-[#111418] dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+</nav>
+</div>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">New Request</span>
+</button>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-4 sm:p-6 lg:p-10">
+<div class="max-w-4xl mx-auto">
+<!-- Page Heading -->
+<div class="mb-8">
+<p class="text-[#111418] dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Apply for Leave / WFH</p>
+</div>
+<!-- Form Container -->
+<div class="bg-white dark:bg-gray-900/50 p-6 sm:p-8 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
+<form class="space-y-8">
+<!-- Request Type Section -->
+<div>
+<h2 class="text-[#111418] dark:text-gray-100 text-lg font-bold leading-tight tracking-[-0.015em] mb-4">Select Request Type</h2>
+<div class="flex gap-2 sm:gap-3 flex-wrap">
+<button class="flex h-9 cursor-pointer shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary text-white pl-4 pr-4" type="button">
+<p class="text-sm font-medium leading-normal">Casual Leave</p>
+</button>
+<button class="flex h-9 cursor-pointer shrink-0 items-center justify-center gap-x-2 rounded-full bg-[#f0f2f4] dark:bg-gray-800 text-[#111418] dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 pl-4 pr-4" type="button">
+<p class="text-sm font-medium leading-normal">Sick Leave</p>
+</button>
+<button class="flex h-9 cursor-pointer shrink-0 items-center justify-center gap-x-2 rounded-full bg-[#f0f2f4] dark:bg-gray-800 text-[#111418] dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 pl-4 pr-4" type="button">
+<p class="text-sm font-medium leading-normal">WFH</p>
+</button>
+<button class="flex h-9 cursor-pointer shrink-0 items-center justify-center gap-x-2 rounded-full bg-[#f0f2f4] dark:bg-gray-800 text-[#111418] dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 pl-4 pr-4" type="button">
+<p class="text-sm font-medium leading-normal">Comp-Off</p>
+</button>
+<button class="flex h-9 cursor-pointer shrink-0 items-center justify-center gap-x-2 rounded-full bg-[#f0f2f4] dark:bg-gray-800 text-[#111418] dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 pl-4 pr-4" type="button">
+<p class="text-sm font-medium leading-normal">Optional Holiday</p>
+</button>
+<button class="flex h-9 cursor-pointer shrink-0 items-center justify-center gap-x-2 rounded-full bg-[#f0f2f4] dark:bg-gray-800 text-[#111418] dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 pl-4 pr-4" type="button">
+<p class="text-sm font-medium leading-normal">Others</p>
+</button>
+</div>
+</div>
+<!-- Date Selection Section -->
+<div>
+<h2 class="text-[#111418] dark:text-gray-100 text-lg font-bold leading-tight tracking-[-0.015em] mb-4">Select Dates</h2>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+<div class="relative">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="from-date">From Date</label>
+<input class="w-full h-11 px-4 bg-transparent rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-primary focus:border-primary" id="from-date" name="from-date" type="date" value="2024-08-05"/>
+</div>
+<div class="relative">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="to-date">To Date</label>
+<input class="w-full h-11 px-4 bg-transparent rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-primary focus:border-primary" id="to-date" name="to-date" type="date" value="2024-08-07"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="total-days">Total Days</label>
+<input class="w-full h-11 px-4 rounded-lg bg-gray-100 dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400" disabled="" id="total-days" name="total-days" type="text" value="3"/>
+</div>
+</div>
+<!-- Validation Message -->
+<div class="mt-4 flex items-center gap-2 p-3 rounded-lg bg-error/10 text-error">
+<span class="material-symbols-outlined text-base">error</span>
+<p class="text-sm">End date cannot be before the start date.</p>
+</div>
+</div>
+<!-- Reason Section -->
+<div>
+<label class="block text-lg font-bold leading-tight tracking-[-0.015em] text-[#111418] dark:text-gray-100 mb-4" for="reason">Reason for Request</label>
+<textarea class="w-full p-4 bg-transparent rounded-lg border border-gray-300 dark:border-gray-600 focus:ring-primary focus:border-primary" id="reason" name="reason" placeholder="Please provide a brief reason for your request..." rows="4"></textarea>
+</div>
+<!-- Alert/Inline Message -->
+<div class="flex items-center gap-3 p-4 rounded-xl bg-warning/10 text-yellow-800 dark:text-warning border border-warning/20">
+<span class="material-symbols-outlined">warning</span>
+<p class="text-sm">You have used 2 out of 3 WFH days available for this week.</p>
+</div>
+<!-- Action Bar -->
+<div class="flex justify-end gap-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm font-bold leading-normal tracking-[0.015em]" type="button">Cancel</button>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]" type="submit">Submit</button>
+</div>
+</form>
+</div>
+</div>
+</main>
+</div>
+<!-- Success Toast Notification -->
+<div class="fixed top-5 right-5 w-full max-w-sm">
+<div class="flex items-center gap-4 p-4 rounded-xl shadow-lg bg-success text-white">
+<span class="material-symbols-outlined">check_circle</span>
+<div>
+<h3 class="font-bold">Success!</h3>
+<p class="text-sm">Your application has been submitted successfully.</p>
+</div>
+<button class="ml-auto">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>
